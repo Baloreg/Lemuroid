@@ -2,6 +2,7 @@ import com.android.build.gradle.BaseExtension
 
 buildscript {
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
     }
