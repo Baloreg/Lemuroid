@@ -27,6 +27,7 @@ import com.swordfish.lemuroid.app.tv.LemuroidTVApplicationModule
 import com.swordfish.lemuroid.app.tv.channel.ChannelUpdateWork
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjectionModule
 import com.swordfish.lemuroid.lib.injection.PerApp
+import com.swordfish.libretrodroid.CheevosNetworkClient
 import dagger.Component
 import dagger.android.AndroidInjector
 import dagger.android.support.AndroidSupportInjectionModule
@@ -46,6 +47,10 @@ import dagger.android.support.AndroidSupportInjectionModule
 )
 @PerApp
 interface LemuroidApplicationComponent : AndroidInjector<LemuroidApplication> {
+    fun cheevosNetworkClient(): CheevosNetworkClient
+
     @Component.Builder
-    abstract class Builder : AndroidInjector.Builder<LemuroidApplication>()
+    abstract class Builder : AndroidInjector.Builder<LemuroidApplication>() {
+        abstract override fun build(): LemuroidApplicationComponent
+    }
 }

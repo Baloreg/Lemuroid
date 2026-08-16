@@ -69,6 +69,8 @@ import com.swordfish.lemuroid.lib.storage.local.LocalStorageProvider
 import com.swordfish.lemuroid.lib.storage.local.StorageAccessFrameworkProvider
 import com.swordfish.lemuroid.metadata.libretrodb.LibretroDBMetadataProvider
 import com.swordfish.lemuroid.metadata.libretrodb.db.LibretroDBManager
+import com.swordfish.lemuroid.app.shared.cheevos.CheevosNetworkClientImpl
+import com.swordfish.libretrodroid.CheevosNetworkClient
 import dagger.Binds
 import dagger.Lazy
 import dagger.Module
@@ -178,6 +180,12 @@ abstract class LemuroidApplicationModule {
             gameMetadataProvider: Lazy<GameMetadataProvider>,
             biosManager: BiosManager,
         ) = LemuroidLibrary(db, storageProviderRegistry, gameMetadataProvider, biosManager)
+
+        @Provides
+        @PerApp
+        @JvmStatic
+        fun cheevosNetworkClient(okHttpClient: OkHttpClient): CheevosNetworkClient =
+            CheevosNetworkClientImpl(okHttpClient)
 
         @Provides
         @PerApp

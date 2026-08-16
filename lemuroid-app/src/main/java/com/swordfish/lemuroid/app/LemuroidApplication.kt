@@ -22,6 +22,10 @@ class LemuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoaderF
     @Inject
     lateinit var workerInjector: DispatchingAndroidInjector<ListenableWorker>
 
+    val applicationComponent: LemuroidApplicationComponent by lazy {
+        DaggerLemuroidApplicationComponent.builder().create(this) as LemuroidApplicationComponent
+    }
+
     @SuppressLint("CheckResult")
     override fun onCreate() {
         super.onCreate()
@@ -44,7 +48,7 @@ class LemuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoaderF
     }
 
     override fun applicationInjector(): AndroidInjector<out DaggerApplication> {
-        return DaggerLemuroidApplicationComponent.builder().create(this)
+        return applicationComponent
     }
 
     override fun workerInjector(): AndroidInjector<ListenableWorker> = workerInjector
