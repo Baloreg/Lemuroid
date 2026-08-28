@@ -19,7 +19,7 @@ class PendingOperationsMonitor(private val appContext: Context) {
     }
 
     fun anyOperationInProgress(): Flow<Boolean> {
-        return operationsInProgress(*Operation.values())
+        return operationsInProgress(*Operation.entries.toTypedArray())
     }
 
     fun anySaveOperationInProgress(): Flow<Boolean> {
@@ -41,7 +41,7 @@ class PendingOperationsMonitor(private val appContext: Context) {
             combine(operationFlows) { operationInProgress ->
                 operationInProgress.any { it }
             }
-        return result.debounce(100)
+        return result.debounce(timeoutMillis = 100)
     }
 
     private fun operationInProgress(operation: Operation): Flow<Boolean> {

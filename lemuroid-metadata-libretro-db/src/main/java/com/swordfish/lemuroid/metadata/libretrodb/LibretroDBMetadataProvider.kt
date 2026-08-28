@@ -19,7 +19,7 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
     }
 
     private val sortedSystemIds: List<String> by lazy {
-        SystemID.values()
+        SystemID.entries
             .map { it.dbname }
             .sortedByDescending { it.length }
     }
@@ -101,14 +101,14 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
         parent: String?,
         dbname: String,
     ): Boolean {
-        return parent?.toLowerCase(Locale.getDefault())?.contains(dbname) == true
+        return parent?.lowercase(Locale.getDefault())?.contains(dbname) == true
     }
 
     private suspend fun findByCRC(
         file: StorageFile,
         db: LibretroDatabase,
     ): GameMetadata? {
-        if (file.crc == null || file.crc == "0") return null
+        if ((file.crc == null) || (file.crc == "0")) return null
         return file.crc?.let { crc32 -> db.gameDao().findByCRC(crc32) }
             ?.let { convertToGameMetadata(it) }
     }

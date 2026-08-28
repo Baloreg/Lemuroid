@@ -33,7 +33,7 @@ class NotificationsManager(private val applicationContext: Context) {
 
         val builder =
             NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
+                .setSmallIcon(R.drawable.ic_cignuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(applicationContext.getString(R.string.game_running_notification_message))
                 .setPriority(NotificationCompat.PRIORITY_MIN)
@@ -59,7 +59,7 @@ class NotificationsManager(private val applicationContext: Context) {
 
         val builder =
             NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
+                .setSmallIcon(R.drawable.ic_cignuroid_tiny)
                 .setContentTitle(applicationContext.getString(R.string.library_index_notification_title))
                 .setContentText(applicationContext.getString(R.string.library_index_notification_message))
                 .setProgress(100, 0, true)
@@ -89,7 +89,7 @@ class NotificationsManager(private val applicationContext: Context) {
 
         val builder =
             NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
+                .setSmallIcon(R.drawable.ic_cignuroid_tiny)
                 .setContentTitle(
                     applicationContext.getString(
                         com.swordfish.lemuroid.ext.R.string.installing_core_notification_title,
@@ -118,7 +118,7 @@ class NotificationsManager(private val applicationContext: Context) {
 
         val builder =
             NotificationCompat.Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
+                .setSmallIcon(R.drawable.ic_cignuroid_tiny)
                 .setContentTitle(applicationContext.getString(R.string.save_sync_notification_title))
                 .setContentText(applicationContext.getString(R.string.save_sync_notification_message))
                 .setProgress(100, 0, true)
@@ -140,7 +140,7 @@ class NotificationsManager(private val applicationContext: Context) {
     }
 
     companion object {
-        const val DEFAULT_CHANNEL_ID = "DEFAULT_CHANNEL_ID"
+        const val DEFAULT_CHANNEL_ID = "CIGNUROID_DEFAULT_CHANNEL_ID"
 
         const val LIBRARY_INDEXING_NOTIFICATION_ID = 1
         const val SAVE_SYNC_NOTIFICATION_ID = 2

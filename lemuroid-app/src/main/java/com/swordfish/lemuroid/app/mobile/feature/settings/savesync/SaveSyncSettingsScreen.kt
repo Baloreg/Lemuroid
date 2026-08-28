@@ -10,11 +10,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsListMultiSelect
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsListMultiSelect
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.stringsSetPreferenceState
 
@@ -35,9 +35,9 @@ fun SaveSyncSettingsScreen(
             .collectAsState(true)
             .value
 
-    LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
-        LemuroidCardSettingsGroup {
-            LemuroidSettingsMenuLink(
+    CignuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+        CignuroidCardSettingsGroup {
+            CignuroidSettingsMenuLink(
                 title = {
                     Text(
                         text =
@@ -51,7 +51,7 @@ fun SaveSyncSettingsScreen(
                 enabled = !isSyncInProgress,
                 onClick = { context.startActivity(Intent(context, saveSyncState.settingsActivity)) },
             )
-            LemuroidSettingsSwitch(
+            CignuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_save_sync_enable, default = false),
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_include_saves)) },
                 subtitle = {
@@ -65,7 +65,7 @@ fun SaveSyncSettingsScreen(
                 },
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
-            LemuroidSettingsListMultiSelect(
+            CignuroidSettingsListMultiSelect(
                 state =
                     stringsSetPreferenceState(
                         stringResource(R.string.pref_key_save_sync_cores),
@@ -78,13 +78,13 @@ fun SaveSyncSettingsScreen(
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
                 confirmButton = stringResource(id = R.string.ok),
             )
-            LemuroidSettingsSwitch(
+            CignuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = false),
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_refresh)) },
                 subtitle = {
                     Text(

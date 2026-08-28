@@ -15,11 +15,11 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.GameMenuActivity
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsPreferenceHelper
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.shared.coreoptions.CignuroidCoreOption
 import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
@@ -47,7 +47,7 @@ fun GameMenuCoreOptionsScreen(
 @Composable
 private fun CoreOptions(
     systemID: String,
-    coreOptions: List<LemuroidCoreOption>,
+    coreOptions: List<CignuroidCoreOption>,
     context: Context,
 ) {
     if (coreOptions.isEmpty()) {
@@ -56,7 +56,7 @@ private fun CoreOptions(
 
     for (coreOption in coreOptions) {
         if (coreOption.getEntriesValues().toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
-            LemuroidSettingsSwitch(
+            CignuroidSettingsSwitch(
                 state =
                     booleanPreferenceState(
                         CoreVariablesManager.computeSharedPreferenceKey(coreOption.getKey(), systemID),
@@ -65,7 +65,7 @@ private fun CoreOptions(
                 title = { Text(text = coreOption.getDisplayName(context)) },
             )
         } else {
-            LemuroidSettingsList(
+            CignuroidSettingsList(
                 title = { Text(text = coreOption.getDisplayName(context)) },
                 items = coreOption.getEntries(context),
                 state =
@@ -96,11 +96,11 @@ private fun ControllersOptions(
         return
     }
 
-    LemuroidSettingsGroup(
+    CignuroidSettingsGroup(
         title = { Text(text = stringResource(R.string.core_settings_category_controllers)) },
     ) {
         visibleControllers.forEach { (port, controllerConfigs) ->
-            LemuroidSettingsList(
+            CignuroidSettingsList(
                 title = { Text(text = context.getString(R.string.core_settings_controller, (port + 1).toString())) },
                 items = controllerConfigs!!.map { stringResource(id = it.displayName) },
                 state =

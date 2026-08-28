@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.utils.settings
 
 import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,9 +18,23 @@ fun rememberSafePreferenceStringsSetSettingState(
     defaultValue: Set<String>,
     preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(LocalContext.current),
 ): SafeStringsSetPreferenceSettingValueState {
-    return remember {
+    val state = remember {
         SafeStringsSetPreferenceSettingValueState(preferences, key, defaultValue)
     }
+
+    DisposableEffect(key, preferences) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, changedKey ->
+            if (key == changedKey) {
+                state.onExternalChange(prefs.safeGetStringSet(key, defaultValue) ?: defaultValue)
+            }
+        }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {
+            preferences.unregisterOnSharedPreferenceChangeListener(listener)
+        }
+    }
+
+    return state
 }
 
 class SafeStringsSetPreferenceSettingValueState(
@@ -31,10 +46,16 @@ class SafeStringsSetPreferenceSettingValueState(
 
     override var value: Set<String>
         set(index) {
-            _value = index
-            preferences.edit { putStringSet(key, _value) }
+            if (_value != index) {
+                _value = index
+                preferences.edit { putStringSet(key, _value) }
+            }
         }
         get() = _value.toSet()
+
+    fun onExternalChange(newValue: Set<String>) {
+        _value = newValue
+    }
 
     override fun reset() {
         value = defaultValue

@@ -5,16 +5,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.swordfish.touchinput.radial.controls.LemuroidControlButton
-import com.swordfish.touchinput.radial.controls.LemuroidControlCross
-import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
+import com.swordfish.touchinput.radial.controls.CignuroidControlButton
+import com.swordfish.touchinput.radial.controls.CignuroidControlCross
+import com.swordfish.touchinput.radial.controls.CignuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import com.swordfish.touchinput.radial.ui.LemuroidCentralButton
+import com.swordfish.touchinput.radial.ui.CignuroidCentralButton
 import com.swordfish.touchinput.radial.utils.buildCentral6ButtonsAnchors
 import gg.padkit.PadKitScope
 import gg.padkit.anchors.Anchor
@@ -30,7 +30,7 @@ fun PadKitScope.Genesis6Left(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
-        primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
+        primaryDial = { CignuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonSelect(position = 0)
             SecondaryButtonStart(position = 1)
@@ -50,27 +50,27 @@ fun PadKitScope.Genesis6Right(
         settings = settings,
         modifier = modifier,
         primaryDial = {
-            LemuroidControlFaceButtons(
+            CignuroidControlFaceButtons(
                 primaryAnchors = centralAnchors,
                 background = { },
                 applyPadding = false,
                 trackPointers = false,
                 idsForegrounds =
                     persistentMapOf<Id.Key, @Composable (State<Boolean>) -> Unit>(
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_X) to { LemuroidCentralButton(pressedState = it, label = "Y") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_L1) to { LemuroidCentralButton(pressedState = it, label = "X") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { LemuroidCentralButton(pressedState = it, label = "B") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { LemuroidCentralButton(pressedState = it, label = "A") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_X) to { CignuroidCentralButton(pressedState = it, label = "Y") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_L1) to { CignuroidCentralButton(pressedState = it, label = "X") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { CignuroidCentralButton(pressedState = it, label = "B") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { CignuroidCentralButton(pressedState = it, label = "A") },
                     ),
             )
         },
         secondaryDials = {
-            LemuroidControlButton(
+            CignuroidControlButton(
                 modifier = Modifier.radialPosition(60f),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_A),
                 label = "C",
             )
-            LemuroidControlButton(
+            CignuroidControlButton(
                 modifier = Modifier.radialPosition(90f),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_R1),
                 label = "Z",

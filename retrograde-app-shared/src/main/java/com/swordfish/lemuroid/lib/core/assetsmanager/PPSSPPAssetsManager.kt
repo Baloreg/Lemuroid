@@ -88,7 +88,7 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         const val PPSSPP_ASSETS_VERSION = "1.15"
 
         val PPSSPP_ASSETS_URL: Uri =
-            Uri.parse("https://github.com/Swordfish90/LemuroidCores/")
+            Uri.parse("https://github.com/Swordfish90/CignuroidCores/")
                 .buildUpon()
                 .appendEncodedPath("raw/$PPSSPP_ASSETS_VERSION/assets/ppsspp.zip")
                 .build()

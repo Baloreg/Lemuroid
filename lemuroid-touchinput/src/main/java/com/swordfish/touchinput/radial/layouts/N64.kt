@@ -4,9 +4,9 @@ import android.view.KeyEvent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
-import com.swordfish.touchinput.radial.controls.LemuroidControlButton
-import com.swordfish.touchinput.radial.controls.LemuroidControlCross
-import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
+import com.swordfish.touchinput.radial.controls.CignuroidControlButton
+import com.swordfish.touchinput.radial.controls.CignuroidControlCross
+import com.swordfish.touchinput.radial.controls.CignuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryAnalogLeft
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonL
@@ -15,8 +15,8 @@ import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceho
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonR
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
-import com.swordfish.touchinput.radial.ui.LemuroidCrossForegroundAlternate
+import com.swordfish.touchinput.radial.ui.CignuroidButtonForeground
+import com.swordfish.touchinput.radial.ui.CignuroidCrossForegroundAlternate
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
@@ -30,11 +30,11 @@ fun PadKitScope.N64Left(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
-        primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
+        primaryDial = { CignuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryAnalogLeft()
             SecondaryButtonL()
-            LemuroidControlButton(
+            CignuroidControlButton(
                 modifier = Modifier.radialPosition(60f),
                 id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
                 label = "Z",
@@ -53,7 +53,7 @@ fun PadKitScope.N64Right(
         settings = settings,
         modifier = modifier,
         primaryDial = {
-            LemuroidControlFaceButtons(
+            CignuroidControlFaceButtons(
                 rotationInDegrees = 90f,
                 ids =
                     persistentListOf(
@@ -63,23 +63,23 @@ fun PadKitScope.N64Right(
                     ),
                 idsForegrounds =
                     persistentMapOf<Id.Key, @Composable (State<Boolean>) -> Unit>(
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { LemuroidButtonForeground(pressed = it, label = "A") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { LemuroidButtonForeground(pressed = it, label = "B") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_L2) to { LemuroidButtonForeground(pressed = it, label = "Z") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { CignuroidButtonForeground(pressed = it, label = "A") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { CignuroidButtonForeground(pressed = it, label = "B") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_L2) to { CignuroidButtonForeground(pressed = it, label = "Z") },
                     ),
             )
         },
         secondaryDials = {
             SecondaryButtonR()
             SecondaryButtonStart(position = 2)
-            LemuroidControlCross(
+            CignuroidControlCross(
                 modifier =
                     Modifier
                         .radialPosition(+80f - 180f)
                         .radialScale(2.0f),
                 id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_RIGHT_STICK),
                 allowDiagonals = false,
-                foreground = { LemuroidCrossForegroundAlternate(it) },
+                foreground = { CignuroidCrossForegroundAlternate(it) },
             )
             SecondaryButtonMenu(settings)
         },

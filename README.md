@@ -1,4 +1,4 @@
-# Lemuroid
+# Cignuroid
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
      alt="Get it on F-Droid"
@@ -9,13 +9,13 @@
 
 ## Description
 
-Lemuroid is an open-source emulation project for Android based on Libretro. Its main goal is ease of use, good Android integration and a great user experience.
+Cignuroid is an open-source emulation project for Android based on Libretro. Its main goal is ease of use, good Android integration and a great user experience.
 
 It originated from a rib of [Retrograde](https://github.com/retrograde/retrograde-android), but graduated to a standalone project integrating [LibretroDroid](https://github.com/Swordfish90/LibretroDroid).
 
 |Screen 1|Screen 2|Screen 3|
 |---|---|---|
-|![Screen1](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg)|![Screen2](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg)|![Screen3](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg)|
+|![Screen1](https://github.com/Swordfish90/Cignuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg)|![Screen2](https://github.com/Swordfish90/Cignuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg)|![Screen3](https://github.com/Swordfish90/Cignuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg)|
 
 ### Supported Systems:
 - Atari 2600 (A26) ([stella](https://docs.libretro.com/library/stella/))
@@ -58,4 +58,4 @@ It originated from a rib of [Retrograde](https://github.com/retrograde/retrograd
 - HD mode
 
 ### Languages:
-You can help translate Lemuroid in your native language by going here: https://crowdin.com/project/lemuroid
+You can help translate Cignuroid in your native language by going here: https://crowdin.com/project/lemuroid

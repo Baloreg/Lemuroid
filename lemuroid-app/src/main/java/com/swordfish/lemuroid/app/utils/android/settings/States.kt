@@ -6,8 +6,25 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.app.utils.settings.rememberSafePreferenceBooleanSettingState
 import com.swordfish.lemuroid.app.utils.settings.rememberSafePreferenceIndexSettingState
 import com.swordfish.lemuroid.app.utils.settings.rememberSafePreferenceIntSettingState
+import com.swordfish.lemuroid.app.utils.settings.rememberSafePreferenceStringSettingState
 import com.swordfish.lemuroid.app.utils.settings.rememberSafePreferenceStringsSetSettingState
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+
+@Composable
+fun stringPreferenceState(
+    id: Int,
+    default: String,
+) = stringPreferenceState(stringResource(id = id), default)
+
+@Composable
+fun stringPreferenceState(
+    key: String,
+    default: String,
+) = rememberSafePreferenceStringSettingState(
+    key = key,
+    defaultValue = default,
+    preferences = SharedPreferencesHelper.getSharedPreferences(LocalContext.current),
+)
 
 @Composable
 fun booleanPreferenceState(

@@ -4,15 +4,15 @@ import android.view.KeyEvent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
-import com.swordfish.touchinput.radial.controls.LemuroidControlCross
-import com.swordfish.touchinput.radial.controls.LemuroidControlFaceButtons
+import com.swordfish.touchinput.radial.controls.CignuroidControlCross
+import com.swordfish.touchinput.radial.controls.CignuroidControlFaceButtons
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenu
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonMenuPlaceholder
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonSelect
 import com.swordfish.touchinput.radial.layouts.shared.SecondaryButtonStart
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import com.swordfish.touchinput.radial.ui.LemuroidButtonForeground
+import com.swordfish.touchinput.radial.ui.CignuroidButtonForeground
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
 import kotlinx.collections.immutable.persistentListOf
@@ -26,7 +26,7 @@ fun PadKitScope.Genesis3Left(
     BaseLayoutLeft(
         settings = settings,
         modifier = modifier,
-        primaryDial = { LemuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
+        primaryDial = { CignuroidControlCross(id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD)) },
         secondaryDials = {
             SecondaryButtonSelect()
             SecondaryButtonMenuPlaceholder(settings)
@@ -43,7 +43,7 @@ fun PadKitScope.Genesis3Right(
         settings = settings,
         modifier = modifier,
         primaryDial = {
-            LemuroidControlFaceButtons(
+            CignuroidControlFaceButtons(
                 rotationInDegrees = -30f,
                 ids =
                     persistentListOf(
@@ -53,9 +53,9 @@ fun PadKitScope.Genesis3Right(
                     ),
                 idsForegrounds =
                     persistentMapOf<Id.Key, @Composable (State<Boolean>) -> Unit>(
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_A) to { LemuroidButtonForeground(pressed = it, label = "C") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { LemuroidButtonForeground(pressed = it, label = "B") },
-                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { LemuroidButtonForeground(pressed = it, label = "A") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_A) to { CignuroidButtonForeground(pressed = it, label = "C") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_B) to { CignuroidButtonForeground(pressed = it, label = "B") },
+                        Id.Key(KeyEvent.KEYCODE_BUTTON_Y) to { CignuroidButtonForeground(pressed = it, label = "A") },
                     ),
             )
         },

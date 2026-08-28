@@ -111,6 +111,10 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
             AdvancedSettingsPreferences.updateCachePreferences(it)
         }
 
+        getCheevosSettingsScreen()?.let {
+            TVCheevosPreferences.addCheevosPreferences(it)
+        }
+
         getSaveSyncScreen()?.let {
             if (saveSyncManager.isSupported()) {
                 saveSyncPreferences.addSaveSyncPreferences(it)
@@ -130,6 +134,10 @@ class TVSettingsFragment : LeanbackPreferenceFragmentCompat() {
 
     private fun getSaveSyncScreen(): PreferenceScreen? {
         return findPreference(resources.getString(R.string.pref_key_open_save_sync_settings))
+    }
+
+    private fun getCheevosSettingsScreen(): PreferenceScreen? {
+        return findPreference(resources.getString(R.string.pref_key_open_cheevos_settings))
     }
 
     private fun getCoresSelectionScreen(): PreferenceScreen? {

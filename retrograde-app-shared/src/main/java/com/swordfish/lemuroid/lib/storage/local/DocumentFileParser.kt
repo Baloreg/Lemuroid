@@ -93,7 +93,7 @@ object DocumentFileParser {
         )
     }
 
-    /* Finds a zip entry which we assume is a game. Lemuroid only supports single archive games,
+    /* Finds a zip entry which we assume is a game. Cignuroid only supports single archive games,
        so we are looking for an entry which occupies a large percentage of the archive space.
        This is very fast heuristic to compute and avoids reading the whole stream in most
        scenarios.*/

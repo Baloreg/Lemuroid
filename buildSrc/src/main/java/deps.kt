@@ -27,6 +27,7 @@ object deps {
         const val composeBom      = "2024.02.02"
         const val kotlinExtension = "1.4.6"
         const val padkit          = "1.0.0-beta1"
+        const val mlkitTranslate  = "17.0.3"
 
         // Make sure this is compatible with current bom versions:
         // https://developer.android.com/jetpack/compose/bom/bom-mapping
@@ -108,6 +109,14 @@ object deps {
             }
             const val profileInstaller = "androidx.profileinstaller:profileinstaller:1.3.1"
         }
+        object mlkit {
+            const val translate = "com.google.mlkit:translate:${versions.mlkitTranslate}"
+            const val common = "com.google.mlkit:common:18.11.0"
+        }
+        object gms {
+            const val playServicesBase = "com.google.android.gms:play-services-base:18.5.0"
+            const val playServicesBasement = "com.google.android.gms:play-services-basement:18.5.0"
+        }
         object arch {
             object work {
                 const val runtime = "androidx.work:work-runtime:${versions.work}"
@@ -163,6 +172,7 @@ object deps {
         const val guava                    = "com.google.guava:guava:30.1.1-android"
         const val harmony                  = "com.frybits.harmony:harmony:1.1.9"
         const val startup                  = "androidx.startup:startup-runtime:1.1.1"
+        const val mlkitTranslate           = "com.google.mlkit:translate:${versions.mlkitTranslate}"
         const val composeHtmlText          = "de.charlex.compose.material3:material3-html-text:2.0.0-beta01"
         const val collectionsImmutable     = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.3.8"
         const val padkit                   = "io.github.swordfish90:padkit:${versions.padkit}"

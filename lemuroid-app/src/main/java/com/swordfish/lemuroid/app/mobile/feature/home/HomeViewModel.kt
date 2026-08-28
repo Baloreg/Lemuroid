@@ -8,9 +8,10 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
-import com.swordfish.lemuroid.common.coroutines.combine
+import com.swordfish.lemuroid.common.paging.buildFlowPaging
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.SystemID
@@ -21,7 +22,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -32,9 +32,10 @@ import kotlinx.coroutines.launch
 
 @OptIn(FlowPreview::class)
 class HomeViewModel(
-    appContext: Context,
-    retrogradeDb: RetrogradeDatabase,
+    private val appContext: Context,
+    private val retrogradeDb: RetrogradeDatabase,
     private val coresSelection: CoresSelection,
+    private val settingsManager: com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager,
 ) : ViewModel() {
     companion object {
         const val CAROUSEL_MAX_ITEMS = 10
@@ -45,9 +46,11 @@ class HomeViewModel(
         val appContext: Context,
         val retrogradeDb: RetrogradeDatabase,
         val coresSelection: CoresSelection,
+        val settingsManager: com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager,
     ) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return HomeViewModel(appContext, retrogradeDb, coresSelection) as T
+            return HomeViewModel(appContext, retrogradeDb, coresSelection, settingsManager) as T
         }
     }
 
@@ -55,6 +58,7 @@ class HomeViewModel(
         val favoritesGames: List<Game> = emptyList(),
         val recentGames: List<Game> = emptyList(),
         val discoveryGames: List<Game> = emptyList(),
+        val runningGame: Game? = null,
         val indexInProgress: Boolean = true,
         val showNoNotificationPermissionCard: Boolean = false,
         val showNoMicrophonePermissionCard: Boolean = false,
@@ -62,12 +66,16 @@ class HomeViewModel(
         val showDesmumeDeprecatedCard: Boolean = false,
     )
 
-    private val microphonePermissionEnabledState = MutableStateFlow(true)
-    private val notificationsPermissionEnabledState = MutableStateFlow(true)
+    private val microphonePermissionEnabledState = MutableStateFlow(value = true)
+    private val notificationsPermissionEnabledState = MutableStateFlow(value = true)
     private val uiStates = MutableStateFlow(UIState())
 
     fun getViewStates(): Flow<UIState> {
         return uiStates
+    }
+
+    val allGames: Flow<PagingData<Game>> = buildFlowPaging(20, viewModelScope) {
+        retrogradeDb.gameDao().selectAllPaged()
     }
 
     fun changeLocalStorageFolder(context: Context) {
@@ -111,13 +119,18 @@ class HomeViewModel(
         notificationsPermissionEnabled: Boolean,
         showMicrophoneCard: Boolean,
         showDesmumeWarning: Boolean,
+        romsFolder: String,
+        runningGame: Game?,
     ): UIState {
-        val noGames = recentGames.isEmpty() && favoritesGames.isEmpty() && discoveryGames.isEmpty()
+        // Se c'è una cartella ROM impostata o se ci sono giochi, la notifica showNoGamesCard deve sparire
+        val hasRoms = romsFolder.isNotEmpty() || recentGames.isNotEmpty() || favoritesGames.isNotEmpty() || discoveryGames.isNotEmpty()
+        val noGames = !hasRoms
 
         return UIState(
             favoritesGames = favoritesGames,
             recentGames = recentGames,
             discoveryGames = discoveryGames,
+            runningGame = runningGame,
             indexInProgress = indexInProgress,
             showNoNotificationPermissionCard = !notificationsPermissionEnabled,
             showNoMicrophonePermissionCard = showMicrophoneCard,
@@ -129,7 +142,7 @@ class HomeViewModel(
     init {
         viewModelScope.launch {
             val uiStatesFlow =
-                combine(
+                com.swordfish.lemuroid.common.coroutines.combine(
                     favoritesGames(retrogradeDb),
                     recentGames(retrogradeDb),
                     discoveryGames(retrogradeDb),
@@ -137,15 +150,37 @@ class HomeViewModel(
                     notificationsPermissionEnabledState,
                     microphoneNotification(retrogradeDb),
                     desmumeWarningNotification(),
-                    ::buildViewState,
-                )
+                    settingsManager.romsFolderFlow(),
+                    runningGameFlow(),
+                ) { fav, rec, disc, indexing, notif, mic, desmume, folder, running ->
+                    buildViewState(fav, rec, disc, indexing, notif, mic, desmume, folder, running)
+                }
 
             uiStatesFlow
-                .debounce(DEBOUNCE_TIME)
+                .debounce(timeoutMillis = DEBOUNCE_TIME)
                 .flowOn(Dispatchers.IO)
                 .collect { uiStates.value = it }
         }
     }
+
+    private fun runningGameFlow(): Flow<Game?> = kotlinx.coroutines.flow.flow {
+        while (true) {
+            val isRunning = com.swordfish.lemuroid.app.shared.game.GameProcessLock.isHeldByAnotherProcess(appContext)
+            if (isRunning) {
+                val prefs = com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper.getSharedPreferences(appContext)
+                val key = appContext.getString(com.swordfish.lemuroid.R.string.pref_key_running_game_id)
+                val gameId = prefs.getInt(key, -1)
+                if (gameId != -1) {
+                    emit(retrogradeDb.gameDao().selectById(gameId))
+                } else {
+                    emit(null)
+                }
+            } else {
+                emit(null)
+            }
+            kotlinx.coroutines.delay(2000)
+        }
+    }.distinctUntilChanged()
 
     private fun indexingInProgress(appContext: Context) =
         PendingOperationsMonitor(appContext).anyLibraryOperationInProgress()
@@ -177,12 +212,12 @@ class HomeViewModel(
                 if (isMicrophoneEnabled) {
                     flowOf(false)
                 } else {
-                    combine(
+                    kotlinx.coroutines.flow.combine(
                         coresSelection.getSelectedCores(),
                         dsGamesCount(db),
                     ) { cores, dsCount ->
-                        cores.any { it.coreConfig.supportsMicrophone } &&
-                            dsCount > 0
+                        (cores.any { it.coreConfig.supportsMicrophone }) &&
+                            (dsCount > 0)
                     }
                 }
                     .distinctUntilChanged()

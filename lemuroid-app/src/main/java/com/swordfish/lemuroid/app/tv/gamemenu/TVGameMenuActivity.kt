@@ -3,8 +3,10 @@ package com.swordfish.lemuroid.app.tv.gamemenu
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import com.swordfish.lemuroid.app.shared.GameMenuContract
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.shared.coreoptions.CignuroidCoreOption
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
+import com.swordfish.lemuroid.app.shared.cheevos.CheevosTranslator
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.tv.shared.TVBaseSettingsActivity
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -23,6 +25,12 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
     @Inject
     lateinit var inputDeviceManager: InputDeviceManager
 
+    @Inject
+    lateinit var cheevosTranslator: CheevosTranslator
+
+    @Inject
+    lateinit var settingsManager: SettingsManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
@@ -39,13 +47,13 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
             val options =
                 intent.extras?.getSerializable(
                     GameMenuContract.EXTRA_CORE_OPTIONS,
-                ) as Array<LemuroidCoreOption>?
+                ) as Array<CignuroidCoreOption>?
                     ?: throw InvalidParameterException("Missing EXTRA_CORE_OPTIONS")
 
             val advancedOptions =
                 intent.extras?.getSerializable(
                     GameMenuContract.EXTRA_ADVANCED_CORE_OPTIONS,
-                ) as Array<LemuroidCoreOption>?
+                ) as Array<CignuroidCoreOption>?
                     ?: throw InvalidParameterException("Missing EXTRA_ADVANCED_CORE_OPTIONS")
 
             val numDisks =
@@ -82,6 +90,8 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
                     audioEnabled,
                     fastForwardEnabled,
                     fastForwardSupported,
+                    cheevosTranslator,
+                    settingsManager
                 )
             supportFragmentManager.beginTransaction().replace(android.R.id.content, fragment)
                 .commit()
@@ -99,13 +109,15 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
         private val inputDeviceManager: InputDeviceManager,
         private val game: Game,
         private val systemCoreConfig: SystemCoreConfig,
-        private val coreOptions: Array<LemuroidCoreOption>,
-        private val advancedCoreOptions: Array<LemuroidCoreOption>,
+        private val coreOptions: Array<CignuroidCoreOption>,
+        private val advancedCoreOptions: Array<CignuroidCoreOption>,
         private val numDisks: Int,
         private val currentDisk: Int,
         private val audioEnabled: Boolean,
         private val fastForwardEnabled: Boolean,
         private val fastForwardSupported: Boolean,
+        private val translator: CheevosTranslator,
+        private val settingsManager: SettingsManager
     ) : BaseSettingsFragmentWrapper() {
         override fun createFragment(): Fragment {
             return TVGameMenuFragment(
@@ -121,6 +133,8 @@ class TVGameMenuActivity : TVBaseSettingsActivity() {
                 audioEnabled,
                 fastForwardEnabled,
                 fastForwardSupported,
+                translator,
+                settingsManager
             )
         }
     }

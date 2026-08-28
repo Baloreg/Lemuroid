@@ -17,12 +17,12 @@ import com.swordfish.lemuroid.app.mobile.feature.input.GamePadShortcutBindingAct
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
-import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getCignuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 
 @Composable
@@ -35,7 +35,7 @@ fun InputDevicesSettingsScreen(
             .collectAsState(InputDevicesSettingsViewModel.State())
             .value
 
-    LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+    CignuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         EnabledDeviceCategory(state)
         state.bindings.forEach { (device, bindings) ->
             DeviceBindingCategory(device, bindings)
@@ -50,13 +50,13 @@ private fun DeviceBindingCategory(
     bindings: InputDevicesSettingsViewModel.BindingsView,
 ) {
     val context = LocalContext.current
-    val customizableKeys = device.getLemuroidInputDevice().getCustomizableKeys()
+    val customizableKeys = device.getCignuroidInputDevice().getCustomizableKeys()
 
-    LemuroidCardSettingsGroup(title = { Text(text = device.name) }) {
+    CignuroidCardSettingsGroup(title = { Text(text = device.name) }) {
         customizableKeys.forEach { retroKey ->
             val inputKey = bindings.keys[retroKey] ?: InputKey(KeyEvent.KEYCODE_UNKNOWN)
 
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = retroKey.displayName(LocalContext.current)) },
                 subtitle = { Text(text = inputKey.displayName()) },
                 onClick = {
@@ -82,7 +82,7 @@ private fun DeviceShortcutBinding(
     device: InputDevice,
     shortcut: GameShortcut,
 ) {
-    LemuroidSettingsMenuLink(
+    CignuroidSettingsMenuLink(
         title = { Text(text = shortcut.type.displayName()) },
         subtitle = { Text(text = shortcut.name) },
         onClick = {
@@ -98,9 +98,9 @@ private fun DeviceShortcutBinding(
 
 @Composable
 private fun EnabledDeviceCategory(state: InputDevicesSettingsViewModel.State) {
-    LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_enabled)) }) {
+    CignuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_enabled)) }) {
         state.devices.forEach { device ->
-            LemuroidSettingsSwitch(
+            CignuroidSettingsSwitch(
                 state = booleanPreferenceState(key = device.key, default = device.enabledByDefault),
                 title = { Text(text = device.name) },
             )
@@ -110,8 +110,8 @@ private fun EnabledDeviceCategory(state: InputDevicesSettingsViewModel.State) {
 
 @Composable
 private fun GeneralOptionsCategory(viewModel: InputDevicesSettingsViewModel) {
-    LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_general)) }) {
-        LemuroidSettingsMenuLink(
+    CignuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_general)) }) {
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(R.string.settings_gamepad_title_reset_bindings)) },
             onClick = { viewModel.resetAllBindings() },
         )

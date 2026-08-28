@@ -18,8 +18,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidEmptyView
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameListRow
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidEmptyView
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidGameListRow
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
 @Composable
@@ -87,7 +87,7 @@ private fun SearchResultsView(
         items(games.itemCount, key = { games[it]?.id ?: it }) { index ->
             val game = games[index] ?: return@items
 
-            LemuroidGameListRow(
+            CignuroidGameListRow(
                 modifier = Modifier.animateItem(),
                 game = game,
                 onClick = { onGameClick(game) },
@@ -105,7 +105,7 @@ private fun SearchEmptyView(
     modifier: Modifier,
     text: String,
 ) {
-    LemuroidEmptyView(
+    CignuroidEmptyView(
         modifier = modifier,
         text = text,
     )

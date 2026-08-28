@@ -22,9 +22,17 @@ class GameLauncher(
         loadSave: Boolean,
         leanback: Boolean,
     ): Boolean {
+        val runningGameId = com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper.getSharedPreferences(activity.applicationContext)
+            .getInt(activity.getString(R.string.pref_key_running_game_id), -1)
+
         if (GameProcessLock.isHeldByAnotherProcess(activity.applicationContext)) {
-            activity.displayToast(R.string.game_process_another_game_running)
-            return false
+            if (runningGameId == game.id) {
+                // Se è lo stesso gioco, lasciamo che BaseGameActivity.launchGame lo riporti in primo piano
+                // tramite i flag dell'intent (se implementati correttamente)
+            } else {
+                activity.displayToast(R.string.game_process_another_game_running)
+                return false
+            }
         }
 
         GlobalScope.launch {

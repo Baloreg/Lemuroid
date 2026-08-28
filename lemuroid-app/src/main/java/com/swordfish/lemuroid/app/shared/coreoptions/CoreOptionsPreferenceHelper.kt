@@ -19,8 +19,8 @@ object CoreOptionsPreferenceHelper {
     fun addPreferences(
         preferenceScreen: PreferenceScreen,
         systemID: String,
-        baseOptions: List<LemuroidCoreOption>,
-        advancedOptions: List<LemuroidCoreOption>,
+        baseOptions: List<CignuroidCoreOption>,
+        advancedOptions: List<CignuroidCoreOption>,
     ) {
         if (baseOptions.isEmpty() && advancedOptions.isEmpty()) {
             return
@@ -65,7 +65,7 @@ object CoreOptionsPreferenceHelper {
     private fun addPreferences(
         context: Context,
         preferenceGroup: PreferenceGroup,
-        options: List<LemuroidCoreOption>,
+        options: List<CignuroidCoreOption>,
         systemID: String,
     ) {
         options
@@ -75,7 +75,7 @@ object CoreOptionsPreferenceHelper {
 
     private fun convertToPreference(
         context: Context,
-        it: LemuroidCoreOption,
+        it: CignuroidCoreOption,
         systemID: String,
     ): Preference {
         return if (it.getEntriesValues().toSet() == BOOLEAN_SET) {
@@ -87,7 +87,7 @@ object CoreOptionsPreferenceHelper {
 
     private fun buildListPreference(
         context: Context,
-        it: LemuroidCoreOption,
+        it: CignuroidCoreOption,
         systemID: String,
     ): ListPreference {
         val preference = ListPreference(context)
@@ -104,7 +104,7 @@ object CoreOptionsPreferenceHelper {
 
     private fun buildSwitchPreference(
         context: Context,
-        it: LemuroidCoreOption,
+        it: CignuroidCoreOption,
         systemID: String,
     ): SwitchPreference {
         val preference = SwitchPreference(context)

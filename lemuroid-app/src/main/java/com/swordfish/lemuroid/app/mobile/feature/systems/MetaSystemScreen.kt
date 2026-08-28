@@ -10,8 +10,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidEmptyView
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSystemCard
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidEmptyView
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidSystemCard
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 @Composable
@@ -35,7 +35,7 @@ private fun MetaSystemsScreen(
     onSystemClicked: (MetaSystemInfo) -> Unit,
 ) {
     if (metaSystems.isEmpty()) {
-        LemuroidEmptyView()
+        CignuroidEmptyView()
         return
     }
 
@@ -48,7 +48,7 @@ private fun MetaSystemsScreen(
     ) {
         items(metaSystems.size, key = { metaSystems[it].metaSystem }) { index ->
             val system = metaSystems[index]
-            LemuroidSystemCard(
+            CignuroidSystemCard(
                 modifier = Modifier.animateItem(),
                 system = system,
                 onClick = { onSystemClicked(system) },

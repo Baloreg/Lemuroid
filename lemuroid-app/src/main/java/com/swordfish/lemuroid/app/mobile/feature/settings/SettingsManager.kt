@@ -46,7 +46,7 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
 
     suspend fun enableDeviceRumble() = booleanPreference(R.string.pref_key_enable_device_rumble, false)
 
-    suspend fun enableImmersiveMode() = booleanPreference(R.string.pref_key_enable_immersive_mode, false)
+    suspend fun enableImmersiveMode() = booleanPreference(R.string.pref_key_enable_immersive_mode, true)
 
     suspend fun cacheSizeBytes() =
         stringPreference(
@@ -55,6 +55,21 @@ class SettingsManager(private val context: Context, sharedPreferences: Lazy<Shar
         )
 
     suspend fun allowDirectGameLoad() = booleanPreference(R.string.pref_key_allow_direct_game_load, true)
+
+    fun romsFolderFlow(): kotlinx.coroutines.flow.Flow<String> {
+        val key = context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder)
+        return sharedPreferences.getString(key, "").asFlow()
+    }
+
+    suspend fun cheevosEnabled() = booleanPreference(R.string.pref_key_cheevos_enabled, false)
+
+    suspend fun cheevosUsername() = stringPreference(R.string.pref_key_cheevos_username, "")
+
+    suspend fun cheevosPassword() = stringPreference(R.string.pref_key_cheevos_password, "")
+
+    suspend fun cheevosTranslationEnabled() = booleanPreference(R.string.pref_key_cheevos_translation_enabled, false)
+
+    suspend fun cheevosGeminiApiKey() = stringPreference(R.string.pref_key_cheevos_gemini_api_key, "")
 
     private suspend fun booleanPreference(
         keyId: Int,

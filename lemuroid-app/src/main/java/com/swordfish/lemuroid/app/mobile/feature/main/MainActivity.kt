@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +37,10 @@ import com.swordfish.lemuroid.app.mobile.feature.search.SearchScreen
 import com.swordfish.lemuroid.app.mobile.feature.search.SearchViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.cheevos.CheevosSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.cheevos.CheevosSettingsViewModel
+import com.swordfish.lemuroid.app.shared.cheevos.CheevosTranslator
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionScreen
@@ -74,6 +79,7 @@ import dagger.Provides
 import de.charlex.compose.material3.HtmlText
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import javax.inject.Inject
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -102,7 +108,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
     @Inject
     lateinit var inputDeviceManager: InputDeviceManager
 
+    @Inject
+    lateinit var cheevosTranslator: CheevosTranslator
+
+    @Inject
+    lateinit var settingsManager: SettingsManager
+
     private val reviewManager = ReviewManager()
+
+    private val navRequest = MutableStateFlow<String?>(null)
 
     private val mainViewModel: MainViewModel by viewModels {
         MainViewModel.Factory(applicationContext, saveSyncManager)
@@ -119,9 +133,34 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
             reviewManager.initialize(applicationContext)
         }
 
+        handleIntent(intent)
+
         setContent {
             val navController = rememberNavController()
+            
+            // Gestione navigazione da Intent
+            val request = navRequest.collectAsState().value
+            LaunchedEffect(request) {
+                if (request != null) {
+                    navController.navigate(request)
+                    navRequest.value = null
+                }
+            }
+
             MainScreen(navController)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent) {
+        val destination = intent.getStringExtra("EXTRA_NAVIGATE_TO")
+        if (destination != null) {
+            navRequest.value = destination
+            intent.removeExtra("EXTRA_NAVIGATE_TO")
         }
     }
 
@@ -138,7 +177,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
 
             val infoDialogDisplayed =
                 remember {
-                    mutableStateOf(false)
+                    mutableStateOf(value = false)
                 }
 
             LaunchedEffect(currentRoute) {
@@ -172,6 +211,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     .value
 
             Scaffold(
+                containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
                     MainTopBar(
                         currentRoute = currentRoute,
@@ -198,11 +238,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                             applicationContext,
                                             retrogradeDb,
                                             coresSelection,
+                                            settingsManager,
                                         ),
                                 ),
                             onGameClick = onGameClick,
                             onGameLongClick = onGameLongClick,
-                            onOpenCoreSelection = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
+                            onGameFavoriteToggle = onGameFavoriteToggle,
+                            onOpenCoreSelection = {
+                                navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION)
+                            },
                         )
                     }
                     composable(MainRoute.FAVORITES) {
@@ -272,7 +316,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                             settingsInteractor,
                                             saveSyncManager,
                                             FlowSharedPreferences(
-                                                SharedPreferencesHelper.getLegacySharedPreferences(
+                                                SharedPreferencesHelper.getSharedPreferences(
                                                     applicationContext,
                                                 ),
                                             ),
@@ -343,6 +387,20 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                 ),
                         )
                     }
+                    composable(MainRoute.SETTINGS_CHEEVOS) {
+                        CheevosSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            viewModel =
+                                viewModel(
+                                    factory =
+                                        CheevosSettingsViewModel.Factory(
+                                            settingsManager,
+                                            cheevosTranslator,
+                                            retrogradeDb,
+                                        ),
+                                ),
+                        )
+                    }
                 }
             }
 
@@ -361,10 +419,10 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                 val message =
                     remember {
                         val systemFolders =
-                            SystemID.values()
+                            SystemID.entries
                                 .joinToString(", ") { "<i>${it.dbname}</i>" }
 
-                        getString(R.string.lemuroid_help_content)
+                        getString(R.string.cignuroid_help_content)
                             .replace("\$SYSTEMS", systemFolders)
                     }
 
@@ -379,7 +437,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
 
     override fun activity(): Activity = this
 
-    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress ?: false
+    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress == true
 
     override fun onActivityResult(
         requestCode: Int,

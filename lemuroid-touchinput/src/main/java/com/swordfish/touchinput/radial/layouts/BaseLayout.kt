@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.LocalCignuroidPadTheme
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.PadKitScope
 import gg.padkit.layouts.radial.LayoutRadial
@@ -37,7 +37,7 @@ fun BaseLayoutLeft(
                     left = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX,
                     bottom = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY,
                 )
-                .padding(LocalLemuroidPadTheme.current.padding),
+                .padding(LocalCignuroidPadTheme.current.padding),
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         primaryDialMaxSize = 160.dp * interpolatedDialSize,
@@ -60,7 +60,7 @@ fun BaseLayoutRight(
                     right = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginX,
                     bottom = TouchControllerSettingsManager.MAX_MARGINS.dp * settings.marginY,
                 )
-                .padding(LocalLemuroidPadTheme.current.padding),
+                .padding(LocalCignuroidPadTheme.current.padding),
         primaryDial = primaryDial,
         secondaryDials = secondaryDials,
         primaryDialMaxSize =

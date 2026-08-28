@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -14,12 +15,12 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSlider
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
@@ -46,7 +47,7 @@ fun SettingsScreen(
             .collectAsState(false)
             .value
 
-    LemuroidSettingsPage(modifier = modifier) {
+    CignuroidSettingsPage(modifier = modifier) {
         RomsSettings(
             state = state,
             onChangeFolder = { viewModel.changeLocalStorageFolder() },
@@ -69,11 +70,11 @@ private fun MiscSettings(
     isSaveSyncSupported: Boolean,
     navController: NavController,
 ) {
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
     ) {
         if (isSaveSyncSupported) {
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_save_sync)) },
                 subtitle = {
                     Text(text = stringResource(id = R.string.settings_description_save_sync))
@@ -81,14 +82,21 @@ private fun MiscSettings(
                 onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SAVE_SYNC) },
             )
         }
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_cheevos)) },
+            subtitle = {
+                Text(text = stringResource(id = R.string.settings_description_cheevos))
+            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CHEEVOS) },
+        )
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_open_cores_selection)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_open_cores_selection))
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
         )
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_display_bios_info))
@@ -96,7 +104,7 @@ private fun MiscSettings(
             enabled = !indexingInProgress,
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
         )
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_advanced_settings))
@@ -108,10 +116,10 @@ private fun MiscSettings(
 
 @Composable
 private fun InputSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_input)) },
     ) {
-        LemuroidSettingsList(
+        CignuroidSettingsList(
             state =
                 indexPreferenceState(
                     R.string.pref_key_haptic_feedback_mode,
@@ -123,7 +131,7 @@ private fun InputSettings(navController: NavController) {
             },
             items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
         )
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_gamepad_settings))
@@ -136,27 +144,37 @@ private fun InputSettings(navController: NavController) {
 @Composable
 private fun GeneralSettings() {
     val hdMode = booleanPreferenceState(R.string.pref_key_hd_mode, false)
-    val immersiveMode = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false)
+    val immersiveMode = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, true)
 
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_general)) },
     ) {
-        LemuroidSettingsSwitch(
+        CignuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_app_theme,
+                    "green",
+                    stringListResource(R.array.pref_key_app_theme_values).toList(),
+                ),
+            title = { Text(text = stringResource(id = R.string.settings_title_app_theme)) },
+            items = stringListResource(R.array.pref_key_app_theme_display_names).toList(),
+        )
+        CignuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_autosave, true),
             title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_autosave)) },
         )
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             state = immersiveMode,
             title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
         )
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             state = hdMode,
             title = { Text(text = stringResource(id = R.string.settings_title_hd_mode)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_hd_mode)) },
         )
-        LemuroidSettingsSlider(
+        CignuroidSettingsSlider(
             enabled = hdMode.value,
             state =
                 intPreferenceState(
@@ -168,7 +186,7 @@ private fun GeneralSettings() {
             title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_hd_quality)) },
         )
-        LemuroidSettingsList(
+        CignuroidSettingsList(
             enabled = !hdMode.value,
             state =
                 indexPreferenceState(
@@ -196,25 +214,39 @@ private fun RomsSettings(
 
     val currentDirectoryName =
         remember(state.currentDirectory) {
-            runCatching {
-                DocumentFile.fromTreeUri(context, Uri.parse(currentDirectory))?.name
-            }.getOrNull() ?: emptyDirectory
+            if (currentDirectory.isBlank()) {
+                emptyDirectory
+            } else {
+                runCatching {
+                    val uri = Uri.parse(currentDirectory)
+                    val docName = DocumentFile.fromTreeUri(context, uri)?.name
+                    if (!docName.isNullOrBlank()) {
+                        docName
+                    } else {
+                        val docId = DocumentsContract.getTreeDocumentId(uri)
+                        val folderName = docId?.substringAfterLast(":")?.substringAfterLast("/")
+                        folderName?.takeIf { it.isNotBlank() }
+                            ?: uri.lastPathSegment?.substringAfterLast(":")?.takeIf { it.isNotBlank() }
+                            ?: emptyDirectory
+                    }
+                }.getOrNull() ?: emptyDirectory
+            }
         }
 
-    LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.roms)) }) {
-        LemuroidSettingsMenuLink(
+    CignuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.roms)) }) {
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.directory)) },
             subtitle = { Text(text = currentDirectoryName) },
             onClick = { onChangeFolder() },
             enabled = !indexingInProgress,
         )
         if (scanInProgress) {
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.stop)) },
                 onClick = { LibraryIndexScheduler.cancelLibrarySync(context) },
             )
         } else {
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.rescan)) },
                 onClick = { LibraryIndexScheduler.scheduleLibrarySync(context) },
                 enabled = !indexingInProgress,

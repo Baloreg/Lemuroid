@@ -14,6 +14,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.swordfish.lemuroid.app.shared.cheevos.CheevosOverlay
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
 
 @Composable
@@ -21,34 +22,40 @@ fun BaseGameScreen(
     viewModel: BaseGameScreenViewModel,
     gameScreen: @Composable (BaseGameScreenViewModel) -> Unit,
 ) {
-    val gameState =
-        viewModel.getGameState()
-            .collectAsState(GameViewModelRetroGameView.GameState.Uninitialized)
-            .value
+    Box(modifier = Modifier.fillMaxSize()) {
+        val gameState =
+            viewModel.getGameState()
+                .collectAsState(GameViewModelRetroGameView.GameState.Uninitialized)
+                .value
 
-    val isGameReady =
-        gameState is GameViewModelRetroGameView.GameState.Loaded ||
-            gameState is GameViewModelRetroGameView.GameState.Ready
+        val isGameReady =
+            gameState is GameViewModelRetroGameView.GameState.Loaded ||
+                gameState is GameViewModelRetroGameView.GameState.Ready
 
-    if (isGameReady) {
-        gameScreen(viewModel)
-    } else {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(
-                modifier = Modifier.wrapContentSize(),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+        if (isGameReady) {
+            gameScreen(viewModel)
+        } else {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
             ) {
-                CircularProgressIndicator()
+                Column(
+                    modifier = Modifier.wrapContentSize(),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CircularProgressIndicator()
 
-                val message = if (gameState is GameViewModelRetroGameView.GameState.Loading) gameState.message else null
-                AnimatedVisibility(message != null) {
-                    Text(text = message!!, color = MaterialTheme.colorScheme.onBackground)
+                    val message = if (gameState is GameViewModelRetroGameView.GameState.Loading) gameState.message else null
+                    AnimatedVisibility(message != null) {
+                        Text(text = message!!, color = MaterialTheme.colorScheme.onBackground)
+                    }
                 }
             }
         }
+
+        CheevosOverlay(
+            notificationManager = viewModel.cheevosNotificationManager
+        )
     }
 }

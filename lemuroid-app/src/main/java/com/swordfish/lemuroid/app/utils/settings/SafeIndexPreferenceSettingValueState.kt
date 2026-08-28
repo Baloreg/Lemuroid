@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.utils.settings
 
 import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,9 +19,23 @@ fun rememberSafePreferenceIndexSettingState(
     defaultValue: String,
     preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(LocalContext.current),
 ): SafeIndexPreferenceSettingValueState {
-    return remember {
+    val state = remember {
         SafeIndexPreferenceSettingValueState(preferences, key, values, defaultValue)
     }
+
+    DisposableEffect(key, preferences) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, changedKey ->
+            if (key == changedKey) {
+                state.onExternalChange(prefs.safeGetString(key, defaultValue) ?: defaultValue)
+            }
+        }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {
+            preferences.unregisterOnSharedPreferenceChangeListener(listener)
+        }
+    }
+
+    return state
 }
 
 class SafeIndexPreferenceSettingValueState(
@@ -33,10 +48,17 @@ class SafeIndexPreferenceSettingValueState(
 
     override var value: Int
         set(index) {
-            _value = values[index]
-            preferences.edit { putString(key, _value) }
+            val newValue = values[index]
+            if (_value != newValue) {
+                _value = newValue
+                preferences.edit { putString(key, _value) }
+            }
         }
         get() = values.indexOf(_value)
+
+    fun onExternalChange(newValue: String) {
+        _value = newValue
+    }
 
     override fun reset() {
         value = values.indexOf(defaultValue)

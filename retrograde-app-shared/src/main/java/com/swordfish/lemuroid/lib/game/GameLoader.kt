@@ -26,7 +26,7 @@ import com.swordfish.lemuroid.lib.core.CoreVariable
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
-import com.swordfish.lemuroid.lib.library.LemuroidLibrary
+import com.swordfish.lemuroid.lib.library.CignuroidLibrary
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -43,7 +43,7 @@ import timber.log.Timber
 import java.io.File
 
 class GameLoader(
-    private val lemuroidLibrary: LemuroidLibrary,
+    private val lemuroidLibrary: CignuroidLibrary,
     private val statesManager: StatesManager,
     private val savesManager: SavesManager,
     private val coreVariablesManager: CoreVariablesManager,

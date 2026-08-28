@@ -12,7 +12,7 @@ android {
     defaultConfig {
         versionCode = 252
         versionName = "1.17.0" // Always remember to update Cores Tag!
-        applicationId = "com.swordfish.lemuroid"
+        applicationId = "com.swordfish.cignuroid"
     }
     flavorDimensions += listOf("opensource", "cores")
 
@@ -79,15 +79,24 @@ android {
     }
 
     signingConfigs {
-        maybeCreate("debug").apply {
+        val debugConfig = maybeCreate("debug").apply {
             storeFile = file("$rootDir/debug.keystore")
         }
 
         maybeCreate("release").apply {
-            storeFile = file("$rootDir/release.jks")
-            keyAlias = "lemuroid"
-            storePassword = "lemuroid"
-            keyPassword = "lemuroid"
+            val keystore = file("$rootDir/release.jks")
+            if (keystore.exists()) {
+                storeFile = keystore
+                keyAlias = "cignuroid"
+                storePassword = "cignuroid"
+                keyPassword = "cignuroid"
+            } else {
+                // Fallback to debug credentials if release key is missing
+                storeFile = debugConfig.storeFile
+                keyAlias = "androiddebugkey"
+                storePassword = "android"
+                keyPassword = "android"
+            }
         }
     }
 
@@ -96,12 +105,12 @@ android {
             isMinifyEnabled = true
             signingConfig = signingConfigs["release"]
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
-            resValue("string", "lemuroid_name", "Lemuroid")
+            resValue("string", "lemuroid_name", "Cignuroid")
         }
         getByName("debug") {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-DEBUG"
-            resValue("string", "lemuroid_name", "LemuroiDebug")
+            applicationIdSuffix = ".debug.v2"
+            versionNameSuffix = "-DEBUG-V2"
+            resValue("string", "lemuroid_name", "CignuroidDebug")
         }
     }
 
@@ -180,6 +189,10 @@ dependencies {
     implementation(deps.libs.androidx.leanback.tvProvider)
     implementation(deps.libs.harmony)
     implementation(deps.libs.startup)
+    implementation("com.google.mlkit:translate:17.0.3")
+    implementation("com.google.android.gms:play-services-base:18.5.0")
+    implementation("com.google.android.gms:play-services-tasks:18.2.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4")
     implementation(deps.libs.kotlin.serialization)
     implementation(deps.libs.kotlin.serializationJson)
 

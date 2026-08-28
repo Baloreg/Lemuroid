@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.swordfish.touchinput.controller.R
-import com.swordfish.touchinput.radial.controls.LemuroidControlAnalog
-import com.swordfish.touchinput.radial.controls.LemuroidControlButton
+import com.swordfish.touchinput.radial.controls.CignuroidControlAnalog
+import com.swordfish.touchinput.radial.controls.CignuroidControlButton
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import gg.padkit.PadKitScope
 import gg.padkit.ids.Id
@@ -15,7 +15,7 @@ import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonSelect(position: Int = 0) {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(120f - 30f * position),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_select,
@@ -25,7 +25,7 @@ fun SecondaryButtonSelect(position: Int = 0) {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonL1() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(90f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L1),
         label = "L1",
@@ -35,7 +35,7 @@ fun SecondaryButtonL1() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonL2() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2),
         label = "L2",
@@ -45,7 +45,7 @@ fun SecondaryButtonL2() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonR1() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(90f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R1),
         label = "R1",
@@ -55,7 +55,7 @@ fun SecondaryButtonR1() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonR2() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(60f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R2),
         label = "R2",
@@ -65,7 +65,7 @@ fun SecondaryButtonR2() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonL() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_L1),
         label = "L",
@@ -75,7 +75,7 @@ fun SecondaryButtonL() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonR() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(60f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_R1),
         label = "R",
@@ -85,7 +85,7 @@ fun SecondaryButtonR() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonStart(position: Int = 0) {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(60f + 30f * position),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
         icon = R.drawable.button_start,
@@ -95,7 +95,7 @@ fun SecondaryButtonStart(position: Int = 0) {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonMenu(settings: TouchControllerSettingsManager.Settings) {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(-60f + 2f * settings.rotation * TouchControllerSettingsManager.MAX_ROTATION),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_MODE),
         icon = R.drawable.button_menu,
@@ -116,7 +116,7 @@ fun SecondaryButtonMenuPlaceholder(settings: TouchControllerSettingsManager.Sett
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryAnalogLeft() {
-    LemuroidControlAnalog(
+    CignuroidControlAnalog(
         modifier =
             Modifier
                 .radialPosition(-80f)
@@ -129,7 +129,7 @@ fun SecondaryAnalogLeft() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryAnalogRight() {
-    LemuroidControlAnalog(
+    CignuroidControlAnalog(
         modifier =
             Modifier
                 .radialPosition(+80f - 180f)
@@ -142,7 +142,7 @@ fun SecondaryAnalogRight() {
 context(PadKitScope, LayoutRadialSecondaryDialsScope)
 @Composable
 fun SecondaryButtonCoin() {
-    LemuroidControlButton(
+    CignuroidControlButton(
         modifier = Modifier.radialPosition(120f),
         id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
         icon = R.drawable.button_coin,

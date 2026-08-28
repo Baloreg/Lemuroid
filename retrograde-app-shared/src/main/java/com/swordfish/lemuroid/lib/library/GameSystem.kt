@@ -27,9 +27,9 @@ import java.util.Locale
 data class GameSystem(
     val id: SystemID,
     val libretroFullName: String,
-    @StringRes
+    @get:StringRes
     val titleResId: Int,
-    @StringRes
+    @get:StringRes
     val shortTitleResId: Int,
     val systemCoreConfigs: List<SystemCoreConfig>,
     val uniqueExtensions: List<String>,
@@ -1304,7 +1304,7 @@ data class GameSystem(
             val mutableMap = mutableMapOf<String, GameSystem>()
             for (system in SYSTEMS) {
                 for (extension in system.uniqueExtensions) {
-                    mutableMap[extension.toLowerCase(Locale.US)] = system
+                    mutableMap[extension.lowercase(Locale.US)] = system
                 }
             }
             mutableMap.toMap()

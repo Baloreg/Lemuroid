@@ -12,6 +12,8 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.CignuroidApplication
 import com.swordfish.lemuroid.app.mobile.feature.game.GameActivity
 import com.swordfish.lemuroid.app.mobile.feature.game.GameService
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
@@ -19,7 +21,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.ImmersiveActivity
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOption
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.shared.coreoptions.CignuroidCoreOption
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelSideEffects
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.rumble.RumbleManager
@@ -36,9 +38,11 @@ import com.swordfish.lemuroid.lib.library.ExposedSetting
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.saves.SavesManager
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
+import com.swordfish.libretrodroid.LibretroDroid
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import dagger.Lazy
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -98,6 +102,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         system = GameSystem.findById(game.systemId)
 
         val viewModel by viewModels<BaseGameScreenViewModel> {
+            val appComponent = (applicationContext as CignuroidApplication).applicationComponent
             BaseGameScreenViewModel.Factory(
                 applicationContext,
                 game,
@@ -112,12 +117,16 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                 statesPreviewManager,
                 coreVariablesManager,
                 rumbleManager,
+                appComponent.cheevosNotificationManager(),
             )
         }
+
 
         baseGameScreenViewModel = viewModel
 
         lifecycle.addObserver(baseGameScreenViewModel)
+
+        saveRunningGameId()
 
         setContent {
             AppTheme {
@@ -167,10 +176,10 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     private fun transformExposedSetting(
         exposedSetting: ExposedSetting,
         coreOptions: List<CoreOption>,
-    ): LemuroidCoreOption? {
+    ): CignuroidCoreOption? {
         return coreOptions
             .firstOrNull { it.variable.key == exposedSetting.key }
-            ?.let { LemuroidCoreOption(exposedSetting, it) }
+            ?.let { CignuroidCoreOption(exposedSetting, it) }
     }
 
     private fun displayOptionsDialog(
@@ -214,6 +223,12 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     GameMenuContract.EXTRA_FAST_FORWARD,
                     (baseGameScreenViewModel.retroGameView.retroGameView?.frameSpeed ?: 1) > 1,
                 )
+                val isCheevosLoaded = try {
+                    LibretroDroid.cheevosIsGameLoaded()
+                } catch (e: Throwable) {
+                    false
+                }
+                this.putExtra(GameMenuContract.EXTRA_CHEEVOS_ENABLED, isCheevosLoaded)
                 this.putExtra(GameMenuContract.EXTRA_CURRENT_TILT_CONFIG, currentTiltConfiguration)
                 // TODO PADS... Make sure to avoid passing this if a physical pad is connected.
                 this.putExtra(GameMenuContract.EXTRA_TILT_ALL_CONFIGS, tiltConfigurations.toTypedArray())
@@ -331,12 +346,25 @@ abstract class BaseGameActivity : ImmersiveActivity() {
 
     private fun finishAndExitProcess() {
         onFinishTriggered()
+        clearRunningGameId()
         GlobalScope.launch {
             delay(animationDuration().toLong())
             GameService.requestTermination()
         }
         finish()
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+    }
+
+    private fun saveRunningGameId() {
+        val prefs = SharedPreferencesHelper.getSharedPreferences(applicationContext)
+        val key = getString(R.string.pref_key_running_game_id)
+        prefs.edit().putInt(key, game.id!!).apply()
+    }
+
+    private fun clearRunningGameId() {
+        val prefs = SharedPreferencesHelper.getSharedPreferences(applicationContext)
+        val key = getString(R.string.pref_key_running_game_id)
+        prefs.edit().remove(key).apply()
     }
 
     open fun onFinishTriggered() {
@@ -452,6 +480,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     putExtra(EXTRA_LOAD_SAVE, loadSave)
                     putExtra(EXTRA_LEANBACK, useLeanback)
                     putExtra(EXTRA_SYSTEM_CORE_CONFIG, systemCoreConfig)
+                    addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
                 },
                 REQUEST_PLAY_GAME,
             )

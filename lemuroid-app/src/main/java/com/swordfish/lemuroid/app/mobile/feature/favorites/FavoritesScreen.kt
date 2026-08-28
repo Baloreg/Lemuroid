@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidEmptyView
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameCard
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidEmptyView
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidGameCard
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -25,7 +25,7 @@ fun FavoritesScreen(
     val games = viewModel.favorites.collectAsLazyPagingItems()
 
     if (games.itemCount == 0) {
-        LemuroidEmptyView()
+        CignuroidEmptyView()
         return
     }
 
@@ -38,7 +38,7 @@ fun FavoritesScreen(
     ) {
         items(games.itemCount, key = { games[it]?.id ?: it }) { index ->
             val game = games[index] ?: return@items
-            LemuroidGameCard(
+            CignuroidGameCard(
                 modifier = Modifier.animateItem(),
                 game = game,
                 onClick = { onGameClick(game) },

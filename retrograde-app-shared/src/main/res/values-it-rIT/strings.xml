@@ -15,9 +15,9 @@
     <string name="controller_dos_mouse_right">Mouse con Analogico destro</string>
     <!-- Core settings titles -->
     <string name="setting_stella_filter">Effetto TV</string>
-    <string name="setting_stella_crop_hoverscan">Ritaglia sovrascrittura orizzontale</string>
-    <string name="setting_fceumm_overscan_h">Ritaglia sovrascrittura orizzontale</string>
-    <string name="setting_fceumm_overscan_v">Ritaglia sovrascrittura verticale</string>
+    <string name="setting_stella_crop_hoverscan">Ritaglia overscan orizzontale</string>
+    <string name="setting_fceumm_overscan_h">Ritaglia overscan orizzontale</string>
+    <string name="setting_fceumm_overscan_v">Ritaglia overscan verticale</string>
     <string name="setting_fceumm_nospritelimit">Nessun limite di sprite</string>
     <string name="setting_genesis_plus_gx_blargg_ntsc_filter">Effetto TV</string>
     <string name="setting_genesis_plus_gx_overscan">Bordi</string>
@@ -105,7 +105,7 @@
     <string name="value_melonds_screen_layout_hybridtop">Ibrido Superiore</string>
     <string name="value_melonds_screen_layout_hybridbottom">Ibrido Inferiore</string>
     <string name="value_melonds_mic_input_microphone">Microfono reale</string>
-    <string name="value_melonds_mic_input_blow">Simulare i suoni di soffio</string>
+    <string name="value_melonds_mic_input_blow">Simula soffio</string>
     <string name="value_citra_layout_option_topbottom">Superiore - Inferiore</string>
     <string name="value_citra_layout_option_sidebyside">Sinistra - Destra</string>
     <string name="value_desmume_screens_layout_topbottom">Superiore - Inferiore</string>
@@ -115,7 +115,7 @@
     <string name="value_ppsspp_cpu_core_interpreter">Interprete</string>
     <string name="value_wswan_rotate_display_landscape">Orizzontale</string>
     <string name="value_wswan_rotate_display_portrait">Verticale</string>
-    <string name="value_handy_rot_none">zero</string>
+    <string name="value_handy_rot_none">Nessuna</string>
     <string name="value_handy_rot_90">90</string>
     <string name="value_handy_rot_270">270</string>
 </resources>

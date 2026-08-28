@@ -47,7 +47,7 @@ class CoreUpdaterImpl(
         private const val CORES_VERSION = "1.17.0"
     }
 
-    private val baseUri = Uri.parse("https://github.com/Swordfish90/LemuroidCores/")
+    private val baseUri = Uri.parse("https://github.com/Swordfish90/CignuroidCores/")
 
     private val api = retrofit.create(CoreUpdater.CoreManagerApi::class.java)
 
@@ -104,9 +104,9 @@ class CoreUpdaterImpl(
                 .appendPath(libFileName)
                 .build()
 
-        try {
+        return try {
             downloadFile(uri, destFile)
-            return destFile
+            destFile
         } catch (e: Throwable) {
             destFile.safeDelete()
             throw e

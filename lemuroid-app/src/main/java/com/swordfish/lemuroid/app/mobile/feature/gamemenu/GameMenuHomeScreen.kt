@@ -7,6 +7,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -18,9 +19,9 @@ import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.tilt.TiltConfigurationMenuEntry
 import com.swordfish.lemuroid.app.shared.GameMenuContract
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import kotlin.reflect.KFunction1
 
 @Composable
@@ -31,7 +32,7 @@ fun GameMenuHomeScreen(
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         if (gameMenuRequest.coreConfig.statesSupported) {
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
                 icon = {
                     Icon(
@@ -42,7 +43,7 @@ fun GameMenuHomeScreen(
                 onClick = { navController.navigateToRoute(GameMenuRoute.SAVE) },
             )
 
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_load)) },
                 icon = {
                     Icon(
@@ -54,7 +55,7 @@ fun GameMenuHomeScreen(
             )
         }
 
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
             icon = {
                 Icon(
@@ -67,7 +68,7 @@ fun GameMenuHomeScreen(
             },
         )
 
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_restart)) },
             icon = {
                 Icon(
@@ -80,7 +81,7 @@ fun GameMenuHomeScreen(
             },
         )
 
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             title = { Text(text = stringResource(id = R.string.game_menu_mute_audio)) },
             icon = {
                 Icon(
@@ -95,7 +96,7 @@ fun GameMenuHomeScreen(
         )
 
         if (gameMenuRequest.fastForwardSupported) {
-            LemuroidSettingsSwitch(
+            CignuroidSettingsSwitch(
                 title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
                 icon = {
                     Icon(
@@ -111,7 +112,7 @@ fun GameMenuHomeScreen(
         }
 
         if (gameMenuRequest.numDisks > 1) {
-            LemuroidSettingsList(
+            CignuroidSettingsList(
                 title = { Text(text = stringResource(id = R.string.game_menu_change_disk_button)) },
                 items = (1..gameMenuRequest.numDisks).map { stringResource(R.string.game_menu_change_disk_disk, it) },
                 useSelectedValueAsSubtitle = false,
@@ -128,7 +129,7 @@ fun GameMenuHomeScreen(
             )
         }
 
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
             icon = {
                 Icon(
@@ -142,7 +143,7 @@ fun GameMenuHomeScreen(
         )
 
         if (gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()) {
-            LemuroidSettingsMenuLink(
+            CignuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_settings)) },
                 icon = {
                     Icon(
@@ -154,6 +155,25 @@ fun GameMenuHomeScreen(
             )
         }
 
+        CignuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_cheevos)) },
+            subtitle = {
+                if (!gameMenuRequest.globalCheevosEnabled) {
+                    Text(
+                        text = "Disattivato (Tocca per configurare)",
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            },
+            icon = {
+                Icon(
+                    painterResource(R.drawable.ic_trophy),
+                    contentDescription = stringResource(id = R.string.settings_title_cheevos),
+                )
+            },
+            onClick = { navController.navigateToRoute(GameMenuRoute.ACHIEVEMENTS) },
+        )
+
         if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
             val tiltConfigurationEntries =
                 gameMenuRequest.allTiltConfigurations
@@ -163,7 +183,7 @@ fun GameMenuHomeScreen(
                 gameMenuRequest.allTiltConfigurations
                     .indexOf(gameMenuRequest.currentTiltConfiguration)
 
-            LemuroidSettingsList(
+            CignuroidSettingsList(
                 title = { Text(text = stringResource(id = R.string.game_menu_tilt_sensor)) },
                 items = tiltConfigurationEntries.map { stringResource(it.descriptionId) },
                 useSelectedValueAsSubtitle = false,

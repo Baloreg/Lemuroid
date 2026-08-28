@@ -7,7 +7,7 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import androidx.core.content.edit
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
-import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getCignuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
 import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 import dagger.Lazy
@@ -218,7 +218,7 @@ class InputDeviceManager(
     }
 
     private fun getDeviceStatus(inputDevice: InputDevice): Flow<DeviceStatus> {
-        val defaultValue = inputDevice.getLemuroidInputDevice().isEnabledByDefault(context)
+        val defaultValue = inputDevice.getCignuroidInputDevice().isEnabledByDefault(context)
         return flowSharedPreferences.getBoolean(computeEnabledGamePadPreference(inputDevice), defaultValue)
             .asFlow()
             .map { isEnabled -> DeviceStatus(inputDevice, isEnabled) }
@@ -226,7 +226,7 @@ class InputDeviceManager(
 
     private fun getDefaultBinding(inputDevice: InputDevice): Map<InputKey, RetroKey> {
         return inputDevice
-            .getLemuroidInputDevice()
+            .getCignuroidInputDevice()
             .getDefaultBindings()
     }
 
@@ -235,7 +235,7 @@ class InputDeviceManager(
             InputDevice.getDeviceIds()
                 .map { InputDevice.getDevice(it) }
                 .filterNotNull()
-                .filter { it.getLemuroidInputDevice().isSupported() }
+                .filter { it.getCignuroidInputDevice().isSupported() }
                 .filter { it.name !in BLACKLISTED_DEVICES }
                 .sortedBy { it.controllerNumber }
         }.getOrNull() ?: listOf()

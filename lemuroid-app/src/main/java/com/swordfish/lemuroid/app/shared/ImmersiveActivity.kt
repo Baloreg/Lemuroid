@@ -6,7 +6,9 @@ import com.swordfish.lemuroid.lib.android.RetrogradeActivity
 abstract class ImmersiveActivity : RetrogradeActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideSystemUI()
+        if (hasFocus) {
+            hideSystemUI()
+        }
     }
 
     private fun hideSystemUI() {

@@ -47,8 +47,9 @@ class StorageAccessFrameworkProvider(private val context: Context) : StorageProv
 
     private fun getExternalFolder(): String? {
         val prefString = context.getString(R.string.pref_key_extenral_folder)
-        val preferenceManager = SharedPreferencesHelper.getLegacySharedPreferences(context)
-        return preferenceManager.getString(prefString, null)
+        val harmonyPreferences = SharedPreferencesHelper.getSharedPreferences(context)
+        return harmonyPreferences.getString(prefString, null)
+            ?: SharedPreferencesHelper.getLegacySharedPreferences(context).getString(prefString, null)
     }
 
     private fun traverseDirectoryEntries(rootUri: Uri): Flow<List<BaseStorageFile>> =

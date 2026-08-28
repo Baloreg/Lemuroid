@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.RetroKey
-import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getCignuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcut
 import com.swordfish.lemuroid.common.kotlin.reverseLookup
 import kotlinx.coroutines.flow.Flow
@@ -75,7 +75,7 @@ class InputDevicesSettingsViewModel(
         return DeviceView(
             device.name,
             InputDeviceManager.computeEnabledGamePadPreference(device),
-            device.getLemuroidInputDevice().isEnabledByDefault(context),
+            device.getCignuroidInputDevice().isEnabledByDefault(context),
         )
     }
 
@@ -88,7 +88,7 @@ class InputDevicesSettingsViewModel(
             devices.associateWith { device ->
                 val shortcuts =
                     allShortcuts[device]?.filter {
-                        it.type in device.getLemuroidInputDevice().getSupportedShortcuts()
+                        it.type in device.getCignuroidInputDevice().getSupportedShortcuts()
                     } ?: emptyList()
                 val keys = allBindings(device).reverseLookup()
 

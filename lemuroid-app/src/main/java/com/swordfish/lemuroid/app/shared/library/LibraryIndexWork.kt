@@ -8,7 +8,7 @@ import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.injection.WorkerKey
-import com.swordfish.lemuroid.lib.library.LemuroidLibrary
+import com.swordfish.lemuroid.lib.library.CignuroidLibrary
 import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.IntoMap
@@ -20,7 +20,7 @@ import javax.inject.Inject
 class LibraryIndexWork(context: Context, workerParams: WorkerParameters) :
     CoroutineWorker(context, workerParams) {
     @Inject
-    lateinit var lemuroidLibrary: LemuroidLibrary
+    lateinit var lemuroidLibrary: CignuroidLibrary
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)

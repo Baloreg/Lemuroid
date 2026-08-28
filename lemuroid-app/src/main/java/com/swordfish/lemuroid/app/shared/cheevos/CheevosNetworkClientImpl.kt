@@ -14,10 +14,16 @@ import javax.inject.Inject
 class CheevosNetworkClientImpl @Inject constructor(
     private val okHttpClient: OkHttpClient,
 ) : CheevosNetworkClient {
+    init {
+        Timber.tag("Cheevos").i("CheevosNetworkClientImpl initialized")
+    }
 
     override fun performRequest(url: String, postData: ByteArray?, contentType: String?): CheevosServerResponse {
+        Timber.tag("Cheevos").d("performRequest: $url")
         return try {
-            val requestBuilder = Request.Builder().url(url)
+            val requestBuilder = Request.Builder()
+                .url(url)
+                .header("User-Agent", "Cignuroid-Cheevos/0.1")
 
             if (postData != null) {
                 val mediaType = (contentType ?: "application/x-www-form-urlencoded").toMediaTypeOrNull()
@@ -26,6 +32,7 @@ class CheevosNetworkClientImpl @Inject constructor(
 
             okHttpClient.newCall(requestBuilder.build()).execute().use { response ->
                 val body = response.body?.bytes()
+                Timber.tag("Cheevos").d("Response code for $url: ${response.code}")
                 CheevosServerResponse(response.code, body)
             }
         } catch (e: Exception) {

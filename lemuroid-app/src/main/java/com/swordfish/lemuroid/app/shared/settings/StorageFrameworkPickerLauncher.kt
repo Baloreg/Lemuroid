@@ -50,17 +50,24 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
         super.onActivityResult(requestCode, resultCode, resultData)
 
         if (requestCode == REQUEST_CODE_PICK_FOLDER && resultCode == Activity.RESULT_OK) {
-            val sharedPreferences = SharedPreferencesHelper.getLegacySharedPreferences(this)
+            val harmonyPreferences = SharedPreferencesHelper.getSharedPreferences(this)
+            val legacyPreferences = SharedPreferencesHelper.getLegacySharedPreferences(this)
             val preferenceKey = getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder)
 
-            val currentValue: String? = sharedPreferences.getString(preferenceKey, null)
+            val currentValue: String? = harmonyPreferences.getString(preferenceKey, null)
+                ?: legacyPreferences.getString(preferenceKey, null)
             val newValue = resultData?.data
 
             if (newValue != null && newValue.toString() != currentValue) {
                 updatePersistableUris(newValue)
 
-                sharedPreferences.edit().apply {
-                    this.putString(preferenceKey, newValue.toString())
+                val uriString = newValue.toString()
+                harmonyPreferences.edit().apply {
+                    this.putString(preferenceKey, uriString)
+                    this.apply()
+                }
+                legacyPreferences.edit().apply {
+                    this.putString(preferenceKey, uriString)
                     this.apply()
                 }
             }

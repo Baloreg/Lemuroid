@@ -7,9 +7,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
 import com.swordfish.lemuroid.lib.bios.Bios
 
 @Composable
@@ -22,7 +22,7 @@ fun BiosScreen(
             .collectAsState()
             .value
 
-    LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+    CignuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         if (uiState.detected.isNotEmpty()) {
             DetectedEntries(uiState.detected)
         }
@@ -34,7 +34,7 @@ fun BiosScreen(
 
 @Composable
 private fun DetectedEntries(detected: List<Bios>) {
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_bios_category_detected)) },
     ) {
         detected.forEach {
@@ -45,7 +45,7 @@ private fun DetectedEntries(detected: List<Bios>) {
 
 @Composable
 private fun SupportedEntries(supported: List<Bios>) {
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_bios_category_not_detected)) },
     ) {
         supported.forEach {
@@ -59,7 +59,7 @@ fun BiosEntry(
     bios: Bios,
     detected: Boolean,
 ) {
-    LemuroidSettingsMenuLink(
+    CignuroidSettingsMenuLink(
         title = { Text(text = bios.description) },
         subtitle = { Text(text = bios.displayName()) },
         enabled = detected,

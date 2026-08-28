@@ -5,6 +5,7 @@ package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,6 +32,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,16 +42,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.coreoptions.GameMenuCoreOptionsScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.coreoptions.GameMenuCoreOptionsViewModel
+import com.swordfish.lemuroid.app.mobile.feature.gamemenu.cheevos.GameMenuAchievementsScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesViewModel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.shared.cheevos.CheevosTranslator
 import com.swordfish.lemuroid.app.shared.GameMenuContract
-import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
+import com.swordfish.lemuroid.app.shared.coreoptions.CignuroidCoreOption
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.common.kotlin.serializable
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
@@ -70,9 +77,15 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     @Inject
     lateinit var statesPreviewManager: StatesPreviewManager
 
+    @Inject
+    lateinit var cheevosTranslator: CheevosTranslator
+
+    @Inject
+    lateinit var settingsManager: SettingsManager
+
     data class GameMenuRequest(
-        val coreOptions: List<LemuroidCoreOption>,
-        val advancedCoreOptions: List<LemuroidCoreOption>,
+        val coreOptions: List<CignuroidCoreOption>,
+        val advancedCoreOptions: List<CignuroidCoreOption>,
         val game: Game,
         val coreConfig: SystemCoreConfig,
         val audioEnabled: Boolean,
@@ -82,7 +95,10 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         val currentDisk: Int,
         val currentTiltConfiguration: TiltConfiguration,
         val allTiltConfigurations: List<TiltConfiguration>,
+        val cheevosEnabled: Boolean,
+        val globalCheevosEnabled: Boolean = false,
     )
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,11 +113,11 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         val gameMenuRequest =
             GameMenuRequest(
                 coreOptions =
-                    intent.serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_CORE_OPTIONS)
+                    intent.serializable<Array<CignuroidCoreOption>>(GameMenuContract.EXTRA_CORE_OPTIONS)
                         ?.toList()
                         ?: throw InvalidParameterException("Missing EXTRA_CORE_OPTIONS"),
                 advancedCoreOptions =
-                    intent.serializable<Array<LemuroidCoreOption>>(GameMenuContract.EXTRA_ADVANCED_CORE_OPTIONS)
+                    intent.serializable<Array<CignuroidCoreOption>>(GameMenuContract.EXTRA_ADVANCED_CORE_OPTIONS)
                         ?.toList()
                         ?: throw InvalidParameterException("Missing EXTRA_ADVANCED_CORE_OPTIONS"),
                 game =
@@ -127,17 +143,45 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     intent.serializable<Array<TiltConfiguration>>(GameMenuContract.EXTRA_TILT_ALL_CONFIGS)
                         ?.toList()
                         ?: emptyList(),
+                cheevosEnabled =
+                    extras?.getBoolean(GameMenuContract.EXTRA_CHEEVOS_ENABLED, false) ?: false,
             )
+
 
         setContent {
             GameMenuScreen(gameMenuRequest)
         }
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            hideSystemUI()
+        }
+    }
+
+    private fun hideSystemUI() {
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_FULLSCREEN
+        )
+    }
+
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    private fun GameMenuScreen(gameMenuRequest: GameMenuRequest) {
-        AppTheme {
+    private fun GameMenuScreen(gameMenuRequest: GameMenuActivity.GameMenuRequest) {
+        val globalCheevosEnabled by produceState(initialValue = gameMenuRequest.cheevosEnabled) {
+            val enabled = settingsManager.cheevosEnabled()
+            val hasUsername = settingsManager.cheevosUsername().isNotEmpty()
+            value = enabled || hasUsername
+        }
+        val requestWithGlobal = gameMenuRequest.copy(globalCheevosEnabled = globalCheevosEnabled)
+
+        AppTheme(useSurface = false) {
             val navController = rememberNavController()
             val navBackStackEntry = navController.currentBackStackEntryAsState()
             val currentDestination = navBackStackEntry.value?.destination
@@ -182,7 +226,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     exitTransition = { fadeOut() },
                 ) {
                     composable(GameMenuRoute.HOME) {
-                        GameMenuHomeScreen(navController, gameMenuRequest, ::onResult)
+                        GameMenuHomeScreen(navController, requestWithGlobal, ::onResult)
                     }
                     composable(GameMenuRoute.SAVE) {
                         GameMenuStatesScreen(
@@ -190,7 +234,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                                 factory =
                                     GameMenuStatesViewModel.Factory(
                                         application,
-                                        gameMenuRequest,
+                                        requestWithGlobal,
                                         statesManager,
                                         false,
                                         statesPreviewManager,
@@ -207,7 +251,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                                 factory =
                                     GameMenuStatesViewModel.Factory(
                                         application,
-                                        gameMenuRequest,
+                                        requestWithGlobal,
                                         statesManager,
                                         true,
                                         statesPreviewManager,
@@ -223,7 +267,15 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             viewModel(
                                 factory = GameMenuCoreOptionsViewModel.Factory(inputDeviceManager),
                             ),
-                            gameMenuRequest,
+                            requestWithGlobal,
+                        )
+                    }
+                    composable(GameMenuRoute.ACHIEVEMENTS) {
+                        GameMenuAchievementsScreen(
+                            translator = cheevosTranslator,
+                            settingsManager = settingsManager,
+                            gameTitle = requestWithGlobal.game.title,
+                            isEnabled = requestWithGlobal.globalCheevosEnabled
                         )
                     }
                 }

@@ -56,7 +56,7 @@ fun MainTopBar(
     mainUIState: MainViewModel.UiState,
 ) {
     Column {
-        LemuroidTopAppBar(
+        CignuroidTopAppBar(
             route = currentRoute,
             navController = navController,
             mainUIState = mainUIState,
@@ -72,7 +72,7 @@ fun MainTopBar(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LemuroidTopAppBar(
+fun CignuroidTopAppBar(
     route: MainRoute,
     navController: NavController,
     mainUIState: MainViewModel.UiState,
@@ -80,12 +80,11 @@ fun LemuroidTopAppBar(
     onUpdateQueryString: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    val topBarColor = BottomAppBarDefaults.containerColor
 
     TopAppBar(
         title = {
             if (route == MainRoute.SEARCH) {
-                LemuroidSearchView(
+                CignuroidSearchView(
                     mainUIState = mainUIState,
                     onUpdateQueryString = onUpdateQueryString,
                 )
@@ -95,8 +94,11 @@ fun LemuroidTopAppBar(
         },
         colors =
             TopAppBarDefaults.topAppBarColors(
-                scrolledContainerColor = topBarColor,
-                containerColor = topBarColor,
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                scrolledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                titleContentColor = MaterialTheme.colorScheme.onSurface,
+                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                actionIconContentColor = MaterialTheme.colorScheme.onSurface,
             ),
         navigationIcon = {
             AnimatedVisibility(
@@ -113,7 +115,7 @@ fun LemuroidTopAppBar(
             }
         },
         actions = {
-            LemuroidTopBarActions(
+            CignuroidTopBarActions(
                 route = route,
                 navController = navController,
                 context = context,
@@ -126,7 +128,7 @@ fun LemuroidTopAppBar(
 }
 
 @Composable
-fun LemuroidTopBarActions(
+fun CignuroidTopBarActions(
     route: MainRoute,
     navController: NavController,
     context: Context,
@@ -168,7 +170,7 @@ fun LemuroidTopBarActions(
 }
 
 @Composable
-private fun LemuroidSearchView(
+private fun CignuroidSearchView(
     mainUIState: MainViewModel.UiState,
     onUpdateQueryString: (String) -> Unit,
 ) {
@@ -191,7 +193,8 @@ private fun LemuroidSearchView(
                     .fillMaxSize()
                     .padding(top = 8.dp, bottom = 8.dp, end = 8.dp),
             shape = RoundedCornerShape(100),
-            tonalElevation = 16.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            tonalElevation = 0.dp,
         ) { }
 
         TextField(

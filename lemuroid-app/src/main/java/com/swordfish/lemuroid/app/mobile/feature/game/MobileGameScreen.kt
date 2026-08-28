@@ -54,12 +54,12 @@ import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelTouchContro
 import com.swordfish.lemuroid.app.shared.settings.HapticFeedbackMode
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
-import com.swordfish.touchinput.radial.LemuroidPadTheme
-import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.CignuroidPadTheme
+import com.swordfish.touchinput.radial.LocalCignuroidPadTheme
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.GlassSurface
-import com.swordfish.touchinput.radial.ui.LemuroidButtonPressFeedback
+import com.swordfish.touchinput.radial.ui.CignuroidButtonPressFeedback
 import gg.padkit.PadKit
 import gg.padkit.config.HapticFeedbackType
 import gg.padkit.inputstate.InputState
@@ -170,7 +170,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         touchControlsVisibleState.value
 
                 if (isVisible) {
-                    CompositionLocalProvider(LocalLemuroidPadTheme provides LemuroidPadTheme()) {
+                    CompositionLocalProvider(LocalCignuroidPadTheme provides CignuroidPadTheme()) {
                         if (!isLandscape) {
                             PadContainer(
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_BOTTOM_CONTAINER),
@@ -224,7 +224,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
 
 @Composable
 private fun PadContainer(modifier: Modifier = Modifier) {
-    val theme = LocalLemuroidPadTheme.current
+    val theme = LocalCignuroidPadTheme.current
     GlassSurface(
         modifier = modifier,
         cornerRadius = theme.level0CornerRadius,
@@ -246,7 +246,7 @@ private fun GameScreenRunningCentralMenu(
         modifier = modifier.wrapContentSize(),
         contentAlignment = Alignment.Center,
     ) {
-        LemuroidButtonPressFeedback(
+        CignuroidButtonPressFeedback(
             pressed = menuPressed.value,
             animationDurationMillis = MENU_LOADING_ANIMATION_MILLIS,
             icon = R.drawable.button_menu,

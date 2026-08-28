@@ -42,8 +42,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameTexts
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSmallGameImage
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidGameTexts
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CignuroidSmallGameImage
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -164,7 +164,7 @@ private fun ContextActionHeader(game: Game) {
                 end = 16.dp,
             ),
     ) {
-        LemuroidSmallGameImage(
+        CignuroidSmallGameImage(
             modifier =
                 Modifier
                     .width(40.dp)
@@ -172,7 +172,7 @@ private fun ContextActionHeader(game: Game) {
                     .align(Alignment.CenterVertically),
             game = game,
         )
-        LemuroidGameTexts(
+        CignuroidGameTexts(
             modifier =
                 Modifier
                     .weight(1f)

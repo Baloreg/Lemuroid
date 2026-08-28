@@ -15,12 +15,12 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSlider
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
@@ -36,11 +36,11 @@ fun AdvancedSettingsScreen(
             .collectAsState()
             .value
 
-    LemuroidSettingsPage(
+    CignuroidSettingsPage(
         modifier = modifier.fillMaxSize(),
     ) {
         if (uiState?.cache == null) {
-            return@LemuroidSettingsPage
+            return@CignuroidSettingsPage
         }
 
         InputSettings()
@@ -50,31 +50,33 @@ fun AdvancedSettingsScreen(
 
 @Composable
 private fun InputSettings() {
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_input)) },
     ) {
         val rumbleEnabled = booleanPreferenceState(R.string.pref_key_enable_rumble, false)
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             state = rumbleEnabled,
             title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
         )
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             enabled = rumbleEnabled.value,
             state = booleanPreferenceState(R.string.pref_key_enable_device_rumble, false),
             title = { Text(text = stringResource(id = R.string.settings_title_enable_device_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_device_rumble)) },
         )
-        LemuroidSettingsSlider(
-            state =
-                intPreferenceState(
-                    key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
-                    default = 6,
-                ),
+        val tiltState =
+            intPreferenceState(
+                key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
+                default = 6,
+            )
+        CignuroidSettingsSlider(
+            state = tiltState,
             steps = 10,
             valueRange = 0f..10f,
             enabled = true,
             title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
+            subtitle = { Text(text = "${tiltState.value} / 10") },
         )
     }
 }
@@ -87,15 +89,15 @@ private fun GeneralSettings(
 ) {
     val factoryResetDialogState = remember { mutableStateOf(false) }
 
-    LemuroidCardSettingsGroup(
+    CignuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_general)) },
     ) {
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_low_latency_audio, false),
             title = { Text(text = stringResource(id = R.string.settings_title_low_latency_audio)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_low_latency_audio)) },
         )
-        LemuroidSettingsList(
+        CignuroidSettingsList(
             title = { Text(text = stringResource(R.string.settings_title_maximum_cache_usage)) },
             items = cacheState.displayNames,
             state =
@@ -105,12 +107,12 @@ private fun GeneralSettings(
                     cacheState.values,
                 ),
         )
-        LemuroidSettingsSwitch(
+        CignuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_allow_direct_game_load, true),
             title = { Text(text = stringResource(id = R.string.settings_title_direct_game_load)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_direct_game_load)) },
         )
-        LemuroidSettingsMenuLink(
+        CignuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_reset_settings)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_reset_settings)) },
             onClick = { factoryResetDialogState.value = true },

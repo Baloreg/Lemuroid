@@ -44,4 +44,9 @@
         android:title="@string/game_menu_settings"
         app:icon="@drawable/ic_menu_settings"/>
 
+    <PreferenceScreen
+        android:key="pref_game_section_achievements"
+        android:title="@string/settings_title_cheevos"
+        app:icon="@drawable/ic_trophy"/>
+
 </PreferenceScreen>

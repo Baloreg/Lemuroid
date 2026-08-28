@@ -14,9 +14,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsList
+import com.swordfish.lemuroid.app.utils.android.settings.CignuroidSettingsPage
 
 @Composable
 fun CoresSelectionScreen(
@@ -29,7 +29,7 @@ fun CoresSelectionScreen(
 
     val indexingInProgress = viewModel.indexingInProgress.collectAsState(false).value
 
-    LemuroidSettingsPage(modifier = modifier.fillMaxWidth()) {
+    CignuroidSettingsPage(modifier = modifier.fillMaxWidth()) {
         ElevatedCard(
             colors =
                 CardDefaults.elevatedCardColors(
@@ -46,11 +46,11 @@ fun CoresSelectionScreen(
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        LemuroidCardSettingsGroup {
+        CignuroidCardSettingsGroup {
             cores.forEach { (system, core) ->
                 val state = rememberMemoryIntSettingState(system.systemCoreConfigs.indexOf(core))
 
-                LemuroidSettingsList(
+                CignuroidSettingsList(
                     state = state,
                     title = { Text(text = stringResource(system.titleResId)) },
                     items = system.systemCoreConfigs.map { it.coreID.coreDisplayName },

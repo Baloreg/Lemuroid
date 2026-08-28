@@ -81,6 +81,12 @@
             app:iconSpaceReserved="false"/>
 
         <PreferenceScreen
+            android:key="@string/pref_key_open_cheevos_settings"
+            android:title="@string/settings_title_cheevos"
+            app:summary="@string/settings_description_cheevos"
+            app:iconSpaceReserved="false"/>
+
+        <PreferenceScreen
             android:key="@string/pref_key_display_bios_info"
             android:title="@string/settings_title_display_bios_info"
             app:summary="@string/settings_description_display_bios_info"

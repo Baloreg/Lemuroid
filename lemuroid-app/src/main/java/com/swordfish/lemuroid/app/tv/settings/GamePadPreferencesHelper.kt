@@ -14,7 +14,7 @@ import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.RetroKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
-import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getLemuroidInputDevice
+import com.swordfish.lemuroid.app.shared.input.lemuroiddevice.getCignuroidInputDevice
 import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 import com.swordfish.lemuroid.app.tv.input.TVGamePadBindingActivity
 import com.swordfish.lemuroid.app.tv.input.TVGamePadShortcutBindingActivity
@@ -106,7 +106,7 @@ class GamePadPreferencesHelper(private val inputDeviceManager: InputDeviceManage
         val category = createCategory(context, preferenceScreen, inputDevice.name)
         preferenceScreen.addPreference(category)
 
-        inputDevice.getLemuroidInputDevice().getCustomizableKeys()
+        inputDevice.getCignuroidInputDevice().getCustomizableKeys()
             .map { buildKeyBindingPreference(context, inputDevice, it) }
             .forEach { category.addPreference(it) }
 
@@ -124,7 +124,7 @@ class GamePadPreferencesHelper(private val inputDeviceManager: InputDeviceManage
                 .map { it.value to it.key }
                 .toMap()
 
-        inputDevice.getLemuroidInputDevice().getCustomizableKeys()
+        inputDevice.getCignuroidInputDevice().getCustomizableKeys()
             .forEach { retroKey ->
                 val boundKey = inverseBindings[retroKey]?.keyCode ?: KeyEvent.KEYCODE_UNKNOWN
                 val preferenceKey = InputDeviceManager.computeKeyBindingRetroKeyPreference(inputDevice, retroKey)
@@ -157,7 +157,7 @@ class GamePadPreferencesHelper(private val inputDeviceManager: InputDeviceManage
         val preference = SwitchPreference(context)
         preference.key = InputDeviceManager.computeEnabledGamePadPreference(inputDevice)
         preference.title = inputDevice.name
-        preference.setDefaultValue(inputDevice.getLemuroidInputDevice().isEnabledByDefault(context))
+        preference.setDefaultValue(inputDevice.getCignuroidInputDevice().isEnabledByDefault(context))
         preference.isIconSpaceReserved = false
         return preference
     }
