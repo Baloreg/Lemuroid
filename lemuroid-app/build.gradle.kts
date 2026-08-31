@@ -9,8 +9,8 @@ plugins {
 
 android {
     defaultConfig {
-        versionCode = 256
-        versionName = "1.17.1" // Always remember to update Cores Tag!
+        versionCode = 257
+        versionName = "1.17.2" // Always remember to update Cores Tag!
         applicationId = "com.swordfish.cignuroid"
 
         ndk {
