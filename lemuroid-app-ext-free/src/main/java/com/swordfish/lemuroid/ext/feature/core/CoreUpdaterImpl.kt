@@ -47,7 +47,7 @@ class CoreUpdaterImpl(
         private const val CORES_VERSION = "1.17.3"
     }
 
-    private val baseUri = Uri.parse("https://github.com/Swordfish90/LemuroidCores/")
+    private val baseUri = Uri.parse("https://github.com/Baloreg/LemuroidCores/")
 
     private val api = retrofit.create(CoreUpdater.CoreManagerApi::class.java)
 
