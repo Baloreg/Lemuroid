@@ -1,42 +1,34 @@
 plugins {
     id("com.android.library")
-    id("kotlin-android")
-    id("kotlin-kapt")
+    id("com.android.legacy-kapt")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     namespace = "com.swordfish.lemuroid.common"
 
     buildFeatures {
         compose = true
     }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = deps.versions.kotlinExtension
-    }
 }
 
 dependencies {
-    api(deps.libs.timber)
+    api(Deps.Libs.TIMBER)
 
-    implementation(platform(deps.libs.androidx.compose.composeBom))
-    implementation(deps.libs.androidx.compose.runtime)
-    implementation(deps.libs.androidx.compose.unit)
-    implementation(deps.libs.androidx.compose.ui)
+    implementation(platform(Deps.Libs.Androidx.Compose.COMPOSE_BOM))
+    implementation(Deps.Libs.Androidx.Compose.RUNTIME)
+    implementation(Deps.Libs.Androidx.Compose.UNIT)
+    implementation(Deps.Libs.Androidx.Compose.UI)
 
-    implementation(deps.libs.androidx.appcompat.appcompat)
-    implementation(deps.libs.androidx.appcompat.recyclerView)
-    implementation(deps.libs.androidx.room.runtime)
-    implementation(deps.libs.androidx.documentfile)
-    implementation(deps.libs.androidx.preferences.preferencesKtx)
-    implementation(deps.libs.androidx.lifecycle.runtime)
-    implementation(deps.libs.kotlinxCoroutinesAndroid)
-    implementation(deps.libs.okHttp3)
+    implementation(Deps.Libs.Androidx.Appcompat.APPCOMPAT)
+    implementation(Deps.Libs.Androidx.Appcompat.RECYCLER_VIEW)
+    implementation(Deps.Libs.Androidx.Room.RUNTIME)
+    implementation(Deps.Libs.Androidx.DOCUMENTFILE)
+    implementation(Deps.Libs.Androidx.Preferences.PREFERENCES_KTX)
+    implementation(Deps.Libs.Androidx.Lifecycle.RUNTIME)
+    implementation(Deps.Libs.KOTLINX_COROUTINES_ANDROID)
+    implementation(Deps.Libs.OK_HTTP_3)
 
-    implementation(deps.libs.androidx.paging.common)
-    implementation(deps.libs.androidx.paging.runtime)
+    implementation(Deps.Libs.Androidx.Paging.COMMON)
+    implementation(Deps.Libs.Androidx.Paging.RUNTIME)
 }

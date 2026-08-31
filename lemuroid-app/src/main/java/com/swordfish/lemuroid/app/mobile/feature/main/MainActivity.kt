@@ -8,6 +8,12 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -227,6 +233,26 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     modifier = Modifier.fillMaxSize(),
                     navController = navController,
                     startDestination = MainRoute.HOME.route,
+                    enterTransition = {
+                        val duration = if (targetState.destination.route == MainRoute.HOME.route) 400 else 300
+                        slideInHorizontally(tween(duration, easing = FastOutSlowInEasing)) { it } +
+                            fadeIn(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    exitTransition = {
+                        val duration = if (targetState.destination.route == MainRoute.HOME.route) 400 else 300
+                        slideOutHorizontally(tween(duration, easing = FastOutSlowInEasing)) { -it } +
+                            fadeOut(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    popEnterTransition = {
+                        val duration = if (targetState.destination.route == MainRoute.HOME.route) 400 else 300
+                        slideInHorizontally(tween(duration, easing = FastOutSlowInEasing)) { -it } +
+                            fadeIn(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    popExitTransition = {
+                        val duration = if (targetState.destination.route == MainRoute.HOME.route) 400 else 300
+                        slideOutHorizontally(tween(duration, easing = FastOutSlowInEasing)) { it } +
+                            fadeOut(tween(duration, easing = FastOutSlowInEasing))
+                    },
                 ) {
                     composable(MainRoute.HOME) {
                         HomeScreen(
@@ -244,10 +270,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                             onGameClick = onGameClick,
                             onGameLongClick = onGameLongClick,
                             onGameFavoriteToggle = onGameFavoriteToggle,
-                            onOpenCoreSelection = {
-                                navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION)
-                            },
-                        )
+                        ) {
+                            navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION)
+                        }
                     }
                     composable(MainRoute.FAVORITES) {
                         FavoritesScreen(
@@ -271,8 +296,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                             onGameClick = onGameClick,
                             onGameLongClick = onGameLongClick,
                             onGameFavoriteToggle = onGameFavoriteToggle,
-                            onResetSearchQuery = { mainViewModel.changeQueryString("") },
-                        )
+                        ) {
+                            mainViewModel.changeQueryString("")
+                        }
                     }
                     composable(MainRoute.SYSTEMS) {
                         MetaSystemsScreen(
@@ -412,8 +438,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                 onFavoriteToggle = { game: Game, isFavorite: Boolean ->
                     gameInteractor.onFavoriteToggle(game, isFavorite)
                 },
-                onCreateShortcut = { gameInteractor.onCreateShortcut(it) },
-            )
+            ) {
+                gameInteractor.onCreateShortcut(it)
+            }
 
             if (infoDialogDisplayed.value) {
                 val message =
@@ -423,7 +450,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                 .joinToString(", ") { "<i>${it.dbname}</i>" }
 
                         getString(R.string.cignuroid_help_content)
-                            .replace("\$SYSTEMS", systemFolders)
+                            .replace("${'$'}SYSTEMS", systemFolders)
                     }
 
                 AlertDialog(
@@ -437,20 +464,22 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
 
     override fun activity(): Activity = this
 
-    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress == true
+    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress
 
+    @Deprecated("Deprecated in Java")
     override fun onActivityResult(
         requestCode: Int,
         resultCode: Int,
         data: Intent?,
     ) {
+        @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
 
         when (requestCode) {
             BaseGameActivity.REQUEST_PLAY_GAME -> {
                 GlobalScope.safeLaunch {
                     gameLaunchTaskHandler.handleGameFinish(
-                        true,
+                        enableRatingFlow = true,
                         this@MainActivity,
                         resultCode,
                         data,
@@ -461,26 +490,23 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
     }
 
     @dagger.Module
-    abstract class Module {
-        @dagger.Module
-        companion object {
-            @Provides
-            @PerActivity
-            @JvmStatic
-            fun settingsInteractor(
-                activity: MainActivity,
-                directoriesManager: DirectoriesManager,
-            ) = SettingsInteractor(activity, directoriesManager)
+    object Module {
+        @Provides
+        @PerActivity
+        @JvmStatic
+        fun settingsInteractor(
+            activity: MainActivity,
+            directoriesManager: DirectoriesManager,
+        ) = SettingsInteractor(activity, directoriesManager)
 
-            @Provides
-            @PerActivity
-            @JvmStatic
-            fun gameInteractor(
-                activity: MainActivity,
-                retrogradeDb: RetrogradeDatabase,
-                shortcutsGenerator: ShortcutsGenerator,
-                gameLauncher: GameLauncher,
-            ) = GameInteractor(activity, retrogradeDb, false, shortcutsGenerator, gameLauncher)
-        }
+        @Provides
+        @PerActivity
+        @JvmStatic
+        fun gameInteractor(
+            activity: MainActivity,
+            retrogradeDb: RetrogradeDatabase,
+            shortcutsGenerator: ShortcutsGenerator,
+            gameLauncher: GameLauncher,
+        ) = GameInteractor(activity, retrogradeDb, useLeanback = false, shortcutsGenerator, gameLauncher)
     }
 }

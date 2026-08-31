@@ -1323,7 +1323,7 @@ data class GameSystem(
         }
 
         fun findByUniqueFileExtension(fileExtension: String): GameSystem? =
-            byExtensionCache[fileExtension.toLowerCase(Locale.US)]
+            byExtensionCache[fileExtension.lowercase()]
 
         data class ScanOptions(
             val scanByFilename: Boolean = true,

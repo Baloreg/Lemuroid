@@ -5,13 +5,19 @@ package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.view.View
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -20,14 +26,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -37,12 +43,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.swordfish.lemuroid.R
@@ -161,19 +165,16 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_FULLSCREEN
-        )
+        val windowInsetsController =
+            WindowCompat.getInsetsController(window, window.decorView)
+        windowInsetsController.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    private fun GameMenuScreen(gameMenuRequest: GameMenuActivity.GameMenuRequest) {
+    private fun GameMenuScreen(gameMenuRequest: GameMenuRequest) {
         val globalCheevosEnabled by produceState(initialValue = gameMenuRequest.cheevosEnabled) {
             val enabled = settingsManager.cheevosEnabled()
             val hasUsername = settingsManager.cheevosUsername().isNotEmpty()
@@ -215,15 +216,33 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         }
                     },
                 )
-                Divider(modifier = Modifier.fillMaxWidth())
+                HorizontalDivider(modifier = Modifier.fillMaxWidth())
                 NavHost(
                     modifier =
                         Modifier
                             .fillMaxSize(),
                     navController = navController,
                     startDestination = GameMenuRoute.HOME.route,
-                    enterTransition = { fadeIn() },
-                    exitTransition = { fadeOut() },
+                    enterTransition = {
+                        val duration = if (targetState.destination.route == GameMenuRoute.HOME.route) 400 else 300
+                        slideInHorizontally(tween(duration, easing = FastOutSlowInEasing)) { it } +
+                            fadeIn(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    exitTransition = {
+                        val duration = if (targetState.destination.route == GameMenuRoute.HOME.route) 400 else 300
+                        slideOutHorizontally(tween(duration, easing = FastOutSlowInEasing)) { -it } +
+                            fadeOut(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    popEnterTransition = {
+                        val duration = if (targetState.destination.route == GameMenuRoute.HOME.route) 400 else 300
+                        slideInHorizontally(tween(duration, easing = FastOutSlowInEasing)) { -it } +
+                            fadeIn(tween(duration, easing = FastOutSlowInEasing))
+                    },
+                    popExitTransition = {
+                        val duration = if (targetState.destination.route == GameMenuRoute.HOME.route) 400 else 300
+                        slideOutHorizontally(tween(duration, easing = FastOutSlowInEasing)) { it } +
+                            fadeOut(tween(duration, easing = FastOutSlowInEasing))
+                    },
                 ) {
                     composable(GameMenuRoute.HOME) {
                         GameMenuHomeScreen(navController, requestWithGlobal, ::onResult)
@@ -236,14 +255,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                                         application,
                                         requestWithGlobal,
                                         statesManager,
-                                        false,
+                                        disableMissingEntries = false,
                                         statesPreviewManager,
                                     ),
-                            ),
-                            onStateClicked = {
-                                onResult { putExtra(GameMenuContract.RESULT_SAVE, it) }
-                            },
-                        )
+                                ),
+                        ) {
+                            onResult { putExtra(GameMenuContract.RESULT_SAVE, it) }
+                        }
                     }
                     composable(GameMenuRoute.LOAD) {
                         GameMenuStatesScreen(
@@ -253,14 +271,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                                         application,
                                         requestWithGlobal,
                                         statesManager,
-                                        true,
-                                        statesPreviewManager,
+                                        disableMissingEntries = true,
+                                        statesPreviewManager = statesPreviewManager,
                                     ),
                             ),
-                            onStateClicked = {
-                                onResult { putExtra(GameMenuContract.RESULT_LOAD, it) }
-                            },
-                        )
+                        ) {
+                            onResult { putExtra(GameMenuContract.RESULT_LOAD, it) }
+                        }
                     }
                     composable(GameMenuRoute.OPTIONS) {
                         GameMenuCoreOptionsScreen(
@@ -275,7 +292,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             translator = cheevosTranslator,
                             settingsManager = settingsManager,
                             gameTitle = requestWithGlobal.game.title,
-                            isEnabled = requestWithGlobal.globalCheevosEnabled
+                            isEnabled = requestWithGlobal.globalCheevosEnabled,
                         )
                     }
                 }
@@ -297,10 +314,12 @@ class GameMenuActivity : RetrogradeComponentActivity() {
             Surface(
                 modifier =
                     Modifier
-                        .padding()
-                        .fillMaxHeight()
-                        .width(panelWidth)
-                        .clip(MaterialTheme.shapes.large),
+                        .padding(vertical = 16.dp)
+                        .fillMaxHeight(0.9f)
+                        .width(panelWidth),
+                shape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp),
+                tonalElevation = 6.dp,
+                shadowElevation = 12.dp,
             ) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     content()
@@ -314,6 +333,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         resultIntent.block()
         setResult(RESULT_OK, resultIntent)
         finish()
+        overridePendingTransition(0, android.R.anim.fade_out)
     }
 
     @dagger.Module

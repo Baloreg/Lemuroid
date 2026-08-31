@@ -37,7 +37,9 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/cignuroid_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/CignuroidMaterialTheme">
+        android:theme="@style/CignuroidMaterialTheme"
+        android:enableOnBackInvokedCallback="false"
+        tools:targetApi="tiramisu">
 
         <activity
             android:name="com.swordfish.lemuroid.app.mobile.feature.main.MainActivity"

@@ -1,52 +1,46 @@
 plugins {
     id("com.android.library")
-    id("kotlin-android")
-    id("kotlin-kapt")
+    id("com.android.legacy-kapt")
     id("kotlinx-serialization")
     id("kotlin-parcelize")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    kotlinOptions {
-        jvmTarget = "17"
-        freeCompilerArgs +=
-            listOf(
-                "-Xcontext-receivers",
-            )
+    kotlin {
+        compilerOptions {
+            freeCompilerArgs.add("-Xcontext-receivers")
+        }
     }
     namespace = "com.swordfish.touchinput.controller"
 
     buildFeatures {
         compose = true
     }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = deps.versions.kotlinExtension
-    }
 }
 
 dependencies {
     implementation(project(":retrograde-util"))
 
-    implementation(platform(deps.libs.androidx.compose.composeBom))
-    implementation(deps.libs.androidx.compose.geometry)
-    implementation(deps.libs.androidx.compose.runtime)
-    implementation(deps.libs.androidx.compose.material3)
+    implementation(platform(Deps.Libs.Androidx.Compose.COMPOSE_BOM))
+    implementation(Deps.Libs.Androidx.Compose.GEOMETRY)
+    implementation(Deps.Libs.Androidx.Compose.RUNTIME)
+    implementation(Deps.Libs.Androidx.Compose.MATERIAL3)
+    implementation(Deps.Libs.Androidx.Compose.EXTENDED_ICONS)
 
-    implementation(deps.libs.androidx.appcompat.constraintLayout)
-    implementation(deps.libs.androidx.appcompat.appcompat)
-    implementation(deps.libs.androidx.lifecycle.commonJava8)
-    implementation(deps.libs.material)
-    implementation(deps.libs.androidx.preferences.preferencesKtx)
-    implementation(deps.libs.flowPreferences)
-    implementation(deps.libs.kotlin.serialization)
-    implementation(deps.libs.kotlin.serializationJson)
+    implementation(Deps.Libs.Androidx.Appcompat.CONSTRAINT_LAYOUT)
+    implementation(Deps.Libs.Androidx.Appcompat.APPCOMPAT)
+    implementation(Deps.Libs.Androidx.Lifecycle.COMMON_JAVA8)
+    implementation(Deps.Libs.MATERIAL)
+    implementation(Deps.Libs.Androidx.Preferences.PREFERENCES_KTX)
+    implementation(Deps.Libs.FLOW_PREFERENCES)
+    implementation(Deps.Libs.Kotlin.SERIALIZATION)
+    implementation(Deps.Libs.Kotlin.SERIALIZATION_JSON)
 
-    api(deps.libs.padkit)
-    api(deps.libs.collectionsImmutable)
+    api(Deps.Libs.PADKIT_DEP)
+    api(Deps.Libs.COLLECTIONS_IMMUTABLE)
 
-    implementation(kotlin(deps.libs.kotlin.stdlib))
+    implementation(kotlin(Deps.Libs.Kotlin.STDLIB))
 
-    kapt(deps.libs.androidx.lifecycle.processor)
+    kapt(Deps.Libs.Androidx.Lifecycle.PROCESSOR)
 }

@@ -1,16 +1,10 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
@@ -25,12 +19,10 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SheetState
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -56,7 +48,7 @@ fun MainGameContextActions(
     onFavoriteToggle: (Game, Boolean) -> Unit,
     onCreateShortcut: (Game) -> Unit,
 ) {
-    val modalSheetState = rememberModalBottomSheetState(true)
+    val modalSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val selectedGame = selectedGameState.value
 
     LaunchedEffect(selectedGame) {
@@ -102,53 +94,48 @@ private fun ContextActionContent(
                 .windowInsetsPadding(WindowInsets.safeContent.only(WindowInsetsSides.Bottom)),
     ) {
         ContextActionHeader(game = selectedGame)
-        Divider()
+        HorizontalDivider()
         ContextActionEntry(
             label = stringResource(id = R.string.game_context_menu_resume),
             icon = Icons.Default.PlayArrow,
-            onClick = {
-                onGamePlay(selectedGame)
-                selectedGameState.value = null
-            },
-        )
+        ) {
+            onGamePlay(selectedGame)
+            selectedGameState.value = null
+        }
         ContextActionEntry(
             label = stringResource(id = R.string.game_context_menu_restart),
             icon = Icons.Default.RestartAlt,
-            onClick = {
-                onGameRestart(selectedGame)
-                selectedGameState.value = null
-            },
-        )
+        ) {
+            onGameRestart(selectedGame)
+            selectedGameState.value = null
+        }
 
         if (selectedGame.isFavorite) {
             ContextActionEntry(
                 label = stringResource(id = R.string.game_context_menu_remove_from_favorites),
                 icon = Icons.Default.FavoriteBorder,
-                onClick = {
-                    onFavoriteToggle(selectedGame, false)
-                    selectedGameState.value = null
-                },
-            )
+            ) {
+                onFavoriteToggle(selectedGame, false)
+                selectedGameState.value = null
+            }
         } else {
             ContextActionEntry(
                 label = stringResource(id = R.string.game_context_menu_add_to_favorites),
                 icon = Icons.Default.Favorite,
-                onClick = {
-                    onFavoriteToggle(selectedGame, true)
-                    selectedGameState.value = null
-                },
-            )
+            ) {
+                onFavoriteToggle(selectedGame, true)
+                selectedGameState.value = null
+            }
         }
 
         if (shortcutSupported) {
             ContextActionEntry(
                 label = stringResource(id = R.string.game_context_menu_create_shortcut),
                 icon = Icons.Default.AppShortcut,
-                onClick = {
-                    onCreateShortcut(selectedGame)
-                    selectedGameState.value = null
-                },
-            )
+            ) {
+                onCreateShortcut(selectedGame)
+                selectedGameState.value = null
+            }
         }
     }
 }
@@ -205,23 +192,6 @@ private fun ContextActionEntry(
         Text(
             modifier = Modifier.padding(start = 16.dp),
             text = label,
-        )
-    }
-}
-
-@Composable
-@OptIn(ExperimentalMaterial3Api::class)
-private fun FakeScrim(modalSheetState: SheetState) {
-    AnimatedVisibility(
-        visible = modalSheetState.targetValue != SheetValue.Hidden,
-        enter = fadeIn(),
-        exit = fadeOut(),
-    ) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(BottomSheetDefaults.ScrimColor),
         )
     }
 }

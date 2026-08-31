@@ -33,12 +33,12 @@ import com.swordfish.lemuroid.lib.injection.PerApp
 import com.swordfish.libretrodroid.CheevosNetworkClient
 import com.swordfish.libretrodroid.CheevosEventListener
 import dagger.Component
+import dagger.android.AndroidInjectionModule
 import dagger.android.AndroidInjector
-import dagger.android.support.AndroidSupportInjectionModule
 
 @Component(
     modules = [
-        AndroidSupportInjectionModule::class,
+        AndroidInjectionModule::class,
         AndroidWorkerInjectionModule::class,
         CignuroidApplicationModule::class,
         LibraryIndexWork.Module::class,

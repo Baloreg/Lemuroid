@@ -1,8 +1,10 @@
 package com.swordfish.lemuroid.lib.storage.local
 
 import android.content.Context
+import com.swordfish.lemuroid.common.files.FileUtils
 import com.swordfish.lemuroid.common.kotlin.calculateCrc32
 import com.swordfish.lemuroid.common.kotlin.toStringCRC32
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
 import com.swordfish.lemuroid.lib.storage.StorageFile
 import com.swordfish.lemuroid.lib.storage.scanner.SerialScanner
@@ -11,7 +13,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
 object DocumentFileParser {
-    private const val MAX_CHECKED_ENTRIES = 3
+    private const val MAX_CHECKED_ENTRIES = 10
     private const val SINGLE_ARCHIVE_THRESHOLD = 0.9
     private const val MAX_SIZE_CRC32 = 1_000_000_000
 
@@ -113,7 +115,16 @@ object DocumentFileParser {
         entry: ZipEntry,
         fileSize: Long,
     ): Boolean {
-        if (fileSize <= 0 || entry.compressedSize <= 0) return false
-        return (entry.compressedSize.toFloat() / fileSize.toFloat()) > SINGLE_ARCHIVE_THRESHOLD
+        if (entry.isDirectory) return false
+        val name = entry.name.substringAfterLast('/')
+        if (name.startsWith(".") || name.startsWith("__MACOSX")) return false
+
+        if (fileSize > 0 && entry.compressedSize > 0) {
+            return (entry.compressedSize.toFloat() / fileSize.toFloat()) > SINGLE_ARCHIVE_THRESHOLD
+        }
+
+        val extension = FileUtils.extractExtension(entry.name)
+        return GameSystem.findByUniqueFileExtension(extension) != null ||
+            GameSystem.getSupportedExtensions().contains(extension)
     }
 }

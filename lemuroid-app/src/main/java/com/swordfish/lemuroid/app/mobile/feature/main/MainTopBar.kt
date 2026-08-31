@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CloudSync
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -209,7 +208,7 @@ private fun CignuroidSearchView(
             singleLine = true,
             keyboardActions =
                 KeyboardActions(
-                    onDone = { focusManager.clearFocus(true) },
+                    onDone = { focusManager.clearFocus(force = true) },
                 ),
             colors =
                 TextFieldDefaults.colors(

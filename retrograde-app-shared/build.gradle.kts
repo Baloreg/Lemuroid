@@ -1,56 +1,51 @@
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmOptions
 
 plugins {
     id("com.android.library")
-    id("kotlin-android")
-    id("kotlin-kapt")
+    id("com.android.legacy-kapt")
     id("kotlinx-serialization")
 }
 
 android {
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 }
 
 dependencies {
     implementation(project(":retrograde-util"))
     implementation(project(":lemuroid-touchinput"))
 
-    api(deps.libs.androidx.lifecycle.commonJava8)
+    api(Deps.Libs.Androidx.Lifecycle.COMMON_JAVA8)
 
-    implementation(deps.libs.arch.work.runtime)
-    implementation(deps.libs.arch.work.runtimeKtx)
-    implementation(deps.libs.androidx.appcompat.appcompat)
-    implementation(deps.libs.androidx.leanback.leanbackPreference)
-    implementation(deps.libs.androidx.ktx.collection)
-    implementation(deps.libs.androidx.ktx.core)
-    implementation(deps.libs.androidx.ktx.coreKtx)
-    implementation(deps.libs.androidx.fragment.fragment)
-    implementation(deps.libs.androidx.fragment.ktx)
-    implementation(deps.libs.androidx.activity.activity)
-    implementation(deps.libs.androidx.activity.activityKtx)
-    implementation(deps.libs.androidx.ktx.coreKtx)
-    implementation(deps.libs.androidx.paging.common)
-    implementation(deps.libs.androidx.paging.runtime)
-    implementation(deps.libs.androidx.room.common)
-    implementation(deps.libs.androidx.room.runtime)
-    implementation(deps.libs.androidx.room.ktx)
-    implementation(deps.libs.androidx.room.paging)
-    implementation(deps.libs.androidx.documentfile)
-    implementation(deps.libs.dagger.android.core)
-    implementation(deps.libs.dagger.android.support)
-    implementation(deps.libs.okHttp3)
-    implementation(deps.libs.okio)
-    implementation(deps.libs.retrofit)
-    implementation(deps.libs.kotlin.serialization)
-    implementation(deps.libs.kotlin.serializationJson)
-    implementation(deps.libs.harmony)
-    implementation(deps.libs.material)
-    implementation(deps.libs.kotlinxCoroutinesAndroid)
-    implementation(deps.libs.flowPreferences)
+    implementation(Deps.Libs.Arch.Work.RUNTIME)
+    implementation(Deps.Libs.Arch.Work.RUNTIME_KTX)
+    implementation(Deps.Libs.Androidx.Appcompat.APPCOMPAT)
+    implementation(Deps.Libs.Androidx.Leanback.LEANBACK_PREFERENCE)
+    implementation(Deps.Libs.Androidx.Ktx.COLLECTION)
+    implementation(Deps.Libs.Androidx.Ktx.CORE)
+    implementation(Deps.Libs.Androidx.Ktx.CORE_KTX)
+    implementation(Deps.Libs.Androidx.Fragment.FRAGMENT)
+    implementation(Deps.Libs.Androidx.Fragment.KTX)
+    implementation(Deps.Libs.Androidx.Activity.ACTIVITY)
+    implementation(Deps.Libs.Androidx.Activity.ACTIVITY_KTX)
+    implementation(Deps.Libs.Androidx.Ktx.CORE_KTX)
+    implementation(Deps.Libs.Androidx.Paging.COMMON)
+    implementation(Deps.Libs.Androidx.Paging.RUNTIME)
+    implementation(Deps.Libs.Androidx.Room.COMMON)
+    implementation(Deps.Libs.Androidx.Room.RUNTIME)
+    implementation(Deps.Libs.Androidx.Room.KTX)
+    implementation(Deps.Libs.Androidx.Room.PAGING)
+    implementation(Deps.Libs.Androidx.DOCUMENTFILE)
+    implementation(Deps.Libs.Dagger.Android.CORE)
+    implementation(Deps.Libs.Dagger.Android.SUPPORT)
+    implementation(Deps.Libs.OK_HTTP_3)
+    implementation(Deps.Libs.OKIO)
+    implementation(Deps.Libs.RETROFIT_2)
+    implementation(Deps.Libs.Kotlin.SERIALIZATION)
+    implementation(Deps.Libs.Kotlin.SERIALIZATION_JSON)
+    implementation(Deps.Libs.HARMONY)
+    implementation(Deps.Libs.MATERIAL)
+    implementation(Deps.Libs.KOTLINX_COROUTINES_ANDROID)
+    implementation(Deps.Libs.FLOW_PREFERENCES)
 
-    kapt(deps.libs.androidx.room.compiler)
+    kapt(Deps.Libs.Androidx.Room.COMPILER)
 }
 
 android {
@@ -62,8 +57,4 @@ android {
         }
     }
     namespace = "com.swordfish.lemuroid.lib"
-    kotlinOptions {
-        this as KotlinJvmOptions
-        jvmTarget = "17"
-    }
 }

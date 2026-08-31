@@ -33,6 +33,7 @@
         <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="elevationOverlayColor">?attr/colorOnSurface</item>
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 
     <style name="CignuroidMaterialTheme.Invisible" parent="CignuroidMaterialTheme">
@@ -47,13 +48,14 @@
     </style>
 
     <style name="CignuroidMaterialTheme.Menu" parent="CignuroidMaterialTheme">
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:backgroundDimAmount">0.75</item>
-        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:fitsSystemWindows">false</item>
         <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 
     <style name="CignuroidMaterialTheme.Game" parent="CignuroidMaterialTheme">

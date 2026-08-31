@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.leanback.widget.ImageCardView
 import androidx.leanback.widget.Presenter
-import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.GameContextMenuListener
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
@@ -18,10 +17,10 @@ class GamePresenter(
     private val gameInteractor: GameInteractor,
 ) : Presenter() {
     override fun onBindViewHolder(
-        viewHolder: Presenter.ViewHolder?,
+        viewHolder: Presenter.ViewHolder,
         item: Any?,
     ) {
-        if (item == null || viewHolder !is ViewHolder) return
+        if ((item == null) || (viewHolder !is ViewHolder)) return
         val game = item as Game
         viewHolder.mCardView.titleText = game.title
         viewHolder.mCardView.contentText = GameUtils.getGameSubtitle(viewHolder.mCardView.context, game)
@@ -38,7 +37,7 @@ class GamePresenter(
         return ViewHolder(cardView)
     }
 
-    override fun onUnbindViewHolder(viewHolder: Presenter.ViewHolder?) {
+    override fun onUnbindViewHolder(viewHolder: Presenter.ViewHolder) {
         val viewHolder = viewHolder as ViewHolder
         viewHolder.mCardView.mainImage = null
         viewHolder.view.setOnCreateContextMenuListener(null)

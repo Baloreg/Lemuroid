@@ -19,12 +19,12 @@ import com.swordfish.lemuroid.ext.feature.context.ContextHandler
 import com.swordfish.lemuroid.lib.injection.HasWorkerInjector
 import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
-import dagger.android.support.DaggerApplication
+import dagger.android.DaggerApplication
 import javax.inject.Inject
 
 class CignuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoaderFactory {
     @Inject
-    lateinit var workerInjector: DispatchingAndroidInjector<ListenableWorker>
+    lateinit var workerInjector: DispatchingAndroidInjector<Any>
 
     val applicationComponent: CignuroidApplicationComponent by lazy {
         DaggerCignuroidApplicationComponent.builder().create(this) as CignuroidApplicationComponent
@@ -68,7 +68,7 @@ class CignuroidApplication : DaggerApplication(), HasWorkerInjector, ImageLoader
         return applicationComponent
     }
 
-    override fun workerInjector(): AndroidInjector<ListenableWorker> = workerInjector
+    override fun workerInjector(): AndroidInjector<ListenableWorker> = workerInjector as AndroidInjector<ListenableWorker>
 
     override fun newImageLoader(): ImageLoader {
         return CoverUtils.buildImageLoader(applicationContext)

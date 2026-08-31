@@ -159,15 +159,18 @@ class GameLoader(
         context: Context,
         coreID: CoreID,
     ): File? {
+        val libFileName = coreID.libretroFileName
         val files =
             sequenceOf(
                 File(context.applicationInfo.nativeLibraryDir),
                 context.filesDir,
+                // Add support for SplitCompat directory where dynamic features are stored
+                File(context.filesDir.parentFile, "splitcompat")
             )
 
         return files
             .flatMap { it.walkBottomUp() }
-            .firstOrNull { it.name == coreID.libretroFileName }
+            .firstOrNull { it.name == libFileName }
     }
 
     @Suppress("ArrayInDataClass")

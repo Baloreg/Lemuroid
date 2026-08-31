@@ -1,25 +1,22 @@
 plugins {
     id("com.android.test")
-    id("org.jetbrains.kotlin.android")
     id("androidx.baselineprofile")
 }
 
 android {
     namespace = "com.swordfish.lemuroid.baselineprofile"
-    compileSdk = deps.android.compileSdkVersion
+    compileSdk = Deps.Android.COMPILE_SDK_VERSION
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+
 
     defaultConfig {
         minSdk = 28
-        targetSdk = 34
+        targetSdk = 37
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

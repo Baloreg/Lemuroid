@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -26,10 +26,10 @@ fun CignuroidCrossForeground(
         directionState = directionState,
         allowDiagonals = allowDiagonals,
         leftDial = {
-            CignuroidCrossButton(it, Icons.Default.KeyboardArrowLeft)
+            CignuroidCrossButton(it, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
         },
         rightDial = {
-            CignuroidCrossButton(it, Icons.Default.KeyboardArrowRight)
+            CignuroidCrossButton(it, Icons.AutoMirrored.Filled.KeyboardArrowRight)
         },
         topDial = {
             CignuroidCrossButton(it, Icons.Default.KeyboardArrowUp)

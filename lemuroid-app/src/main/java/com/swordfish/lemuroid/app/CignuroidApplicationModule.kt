@@ -131,7 +131,6 @@ abstract class CignuroidApplicationModule {
     @ContributesAndroidInjector(modules = [GamePadShortcutBindingActivity.Module::class])
     abstract fun gamepadShortcutBindingActivity(): GamePadShortcutBindingActivity
 
-    @Module
     companion object {
         @Provides
         @PerApp
@@ -145,7 +144,7 @@ abstract class CignuroidApplicationModule {
             Room.databaseBuilder(app, RetrogradeDatabase::class.java, RetrogradeDatabase.DB_NAME)
                 .addCallback(GameSearchDao.CALLBACK)
                 .addMigrations(GameSearchDao.MIGRATION, Migrations.VERSION_8_9, Migrations.VERSION_9_10)
-                .fallbackToDestructiveMigration()
+                .fallbackToDestructiveMigration(false)
                 .build()
 
         @Provides
@@ -216,7 +215,7 @@ abstract class CignuroidApplicationModule {
             retrogradeDatabase: RetrogradeDatabase,
             okHttpClient: OkHttpClient,
             settingsManager: SettingsManager,
-            gamingGlossary: GamingGlossary
+            gamingGlossary: GamingGlossary,
         ): CheevosTranslator {
             return CheevosTranslator(retrogradeDatabase, okHttpClient, settingsManager, gamingGlossary)
         }

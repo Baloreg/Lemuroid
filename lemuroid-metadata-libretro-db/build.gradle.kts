@@ -1,26 +1,22 @@
 plugins {
     id("com.android.library")
-    id("kotlin-android")
-    id("kotlin-kapt")
+    id("com.android.legacy-kapt")
 }
 
 dependencies {
     implementation(project(":retrograde-util"))
     implementation(project(":retrograde-app-shared"))
 
-    implementation(deps.libs.androidx.room.runtime)
-    implementation(deps.libs.androidx.room.ktx)
-    implementation(deps.libs.dagger.core)
-    implementation(deps.libs.kotlinxCoroutinesAndroid)
+    implementation(Deps.Libs.Androidx.Room.RUNTIME)
+    implementation(Deps.Libs.Androidx.Room.KTX)
+    implementation(Deps.Libs.Dagger.CORE)
+    implementation(Deps.Libs.KOTLINX_COROUTINES_ANDROID)
 
-    kapt(deps.libs.androidx.room.compiler)
-    kapt(deps.libs.dagger.compiler)
+    kapt(Deps.Libs.Androidx.Room.COMPILER)
+    kapt(Deps.Libs.Dagger.COMPILER)
 }
 
 android {
     resourcePrefix("libretrodb_")
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     namespace = "com.swordfish.lemuroid.metadata.libretrodb"
 }
