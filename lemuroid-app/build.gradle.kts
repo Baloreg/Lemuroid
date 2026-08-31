@@ -9,8 +9,8 @@ plugins {
 
 android {
     defaultConfig {
-        versionCode = 257
-        versionName = "1.17.2" // Always remember to update Cores Tag!
+        versionCode = 258
+        versionName = "1.17.3" // Always remember to update Cores Tag!
         applicationId = "com.swordfish.cignuroid"
 
         ndk {
@@ -74,7 +74,7 @@ android {
         jniLibs {
             // Stripping created some issues with some libretro cores such as ppsspp
             keepDebugSymbols += setOf("*/*/*_libretro_android.so")
-            useLegacyPackaging = false
+            useLegacyPackaging = true
         }
         resources {
             excludes += setOf("META-INF/DEPENDENCIES", "META-INF/library_release.kotlin_module")

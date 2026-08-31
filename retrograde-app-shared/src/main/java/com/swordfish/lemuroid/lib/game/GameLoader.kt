@@ -160,17 +160,29 @@ class GameLoader(
         coreID: CoreID,
     ): File? {
         val libFileName = coreID.libretroFileName
+        val nativeLibraryDir = context.applicationInfo.nativeLibraryDir
         val files =
             sequenceOf(
-                File(context.applicationInfo.nativeLibraryDir),
+                File(nativeLibraryDir),
                 context.filesDir,
                 // Add support for SplitCompat directory where dynamic features are stored
-                File(context.filesDir.parentFile, "splitcompat")
+                File(context.filesDir.parentFile, "splitcompat"),
             )
 
-        return files
-            .flatMap { it.walkBottomUp() }
-            .firstOrNull { it.name == libFileName }
+        Timber.i("Searching for library $libFileName in: ${files.joinToString { it.absolutePath }}")
+
+        val found =
+            files
+                .flatMap { it.walkBottomUp() }
+                .firstOrNull { it.name == libFileName }
+
+        if (found != null) {
+            Timber.i("Found library $libFileName at ${found.absolutePath}")
+        } else {
+            Timber.e("Could not find library $libFileName")
+        }
+
+        return found
     }
 
     @Suppress("ArrayInDataClass")

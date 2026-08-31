@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.takeWhile
 import retrofit2.Retrofit
+import java.io.File
 import kotlin.time.Duration.Companion.seconds
 
 class CoreUpdaterImpl(
@@ -53,7 +54,7 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
         context: Context,
     ): Int? {
-        val installSession = requestCoresInstall(installManager, coreIDs) ?: return null
+        val installSession = requestCoresInstall(installManager, coreIDs, context) ?: return null
 
         try {
             waitForCompletion(installSession, installManager)
@@ -88,9 +89,11 @@ class CoreUpdaterImpl(
     private suspend fun requestCoresInstall(
         installManager: SplitInstallManager,
         coreIDs: List<CoreID>,
+        context: Context,
     ): Int? {
         val modulesToInstall =
             coreIDs
+                .filter { !isLibraryBundled(context, it) }
                 .map { computePlayModuleName(it) }
                 .filter { it !in installManager.installedModules }
 
@@ -149,6 +152,18 @@ class CoreUpdaterImpl(
             log("Failed to cancel pending install for session: $sessionId")
         }
         log("Terminated cancel for session: $sessionId")
+    }
+
+    private fun isLibraryBundled(
+        context: Context,
+        coreID: CoreID,
+    ): Boolean {
+        val libFileName = coreID.libretroFileName
+        val nativeLibraryDir = context.applicationInfo.nativeLibraryDir
+        val bundledFile = File(nativeLibraryDir, libFileName)
+        val exists = bundledFile.exists()
+        log("Checking if library $libFileName is bundled in $nativeLibraryDir: $exists")
+        return exists
     }
 
     private fun log(message: String) {
